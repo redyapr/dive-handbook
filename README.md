@@ -7,7 +7,7 @@ A discovery diving guide for beginners, in two languages.
 - Bahasa Indonesia: https://redyapr.github.io/dive-handbook/
 - English: https://redyapr.github.io/dive-handbook/en/
 
-Handbook oleh Redy Apriyadi, Certified PADI Advanced Open Water Diver.
+Handbook oleh Redy Apriyadi, Certified PADI Diver.
 
 Situs statis tanpa build step: setiap bahasa punya halamannya sendiri dengan `hreflang`, data terstruktur JSON-LD, Open Graph, sitemap, dan manifest.
 
