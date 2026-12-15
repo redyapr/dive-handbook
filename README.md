@@ -1,6 +1,6 @@
 # Handbook discovery diving
 
-Panduan discovery diving untuk pemula, dalam dua bahasa: persiapan, 16 hand signal bergambar, skill dasar, teknik finning, buddy check, safety stop, penanganan masalah, dan checklist hari H.
+Panduan discovery diving untuk pemula, dalam dua bahasa: persiapan, 17 hand signal bergambar, skill dasar, teknik finning, buddy check, safety stop, penanganan masalah, dan checklist hari H.
 
 A discovery diving guide for beginners, in two languages.
 
