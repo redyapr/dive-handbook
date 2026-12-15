@@ -1,10 +1,15 @@
 # Handbook discovery diving
 
-Handbook bilingual (Bahasa Indonesia / English) untuk briefing discovery diving: persiapan, hand signals, skill dasar, do & don't, buddy check, penanganan masalah, dan checklist hari H.
+Panduan discovery diving untuk pemula, dalam dua bahasa: persiapan, 16 hand signal bergambar, skill dasar, teknik finning, buddy check, safety stop, penanganan masalah, dan checklist hari H.
+
+A discovery diving guide for beginners, in two languages.
+
+- Bahasa Indonesia: https://redyapr.github.io/dive-handbook/
+- English: https://redyapr.github.io/dive-handbook/en/
 
 Handbook oleh Redy Apriyadi, Certified PADI Advanced Open Water Diver.
 
-Halaman statis satu file (`index.html`), tanpa build step.
+Situs statis tanpa build step: setiap bahasa punya halamannya sendiri dengan `hreflang`, data terstruktur JSON-LD, Open Graph, sitemap, dan manifest.
 
 ## Kredit
 
