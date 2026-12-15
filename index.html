@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<!-- SuperShip artifact style: a Google product page in Shipper red. Keep this marker and the whole <style> block;
+     replace only the content inside <header>, <nav> and <main>. Rules: skills/ux/references/artifacts.md -->
+<meta name="supership:style" content="google-product-artifact">
+<title>Handbook discovery diving</title>
+<meta name="claude:search" content="A bilingual Indonesian and English beginner scuba handbook for a first discovery dive. Readers go through preparation, hand signals, basic skills, do and don't lists, buddy check and what to do if something goes wrong, ordered by stage. Google Material style page with a side contents drawer and blue accents, like a dive briefing guide or cheat sheet.">
+<style>
+/* supership-artifact-style v1. Tokens are the SuperShip UI tokens (skills/ux/assets/supership-ui.css). Fonts are
+   published next to the page: fonts/GoogleSans-latin.woff2 and fonts/GoogleSansFlex-latin.woff2. */
+@font-face { font-family: "Google Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/GoogleSans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Google Sans Flex"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("fonts/GoogleSansFlex-latin.woff2") format("woff2"); }
+:root {
+  --bg: #F8FAFD; --bg-2: #E9EEF6; --panel: #FFFFFF; --panel-2: #F0F4F9;
+  --border: #E1E3E1; --border-2: #747775;
+  --text: #1F1F1F; --text-dim: #444746; --text-mute: #5F6368;
+  --brand: #C1121F; --brand-hover: #9B0E18; --brand-dim: #FBE4E5; --on-brand-dim: #5C0A10; --text-on-brand: #FFFFFF;
+  --ok-text: #0F5223; --ok-bg: #C4EED0; --warn-text: #5C4400; --warn-bg: #FFEFC9;
+  --danger-text: #8C1D18; --danger-bg: #FFDAD6; --info-text: #041E49; --info-bg: #D3E3FD;
+  --tag-gray-bg: #E3E3E3; --tag-gray-fg: #444746;
+  --state-hover: rgba(31, 31, 31, 0.08);
+  --shadow-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --r-sm: 8px; --r: 16px; --r-lg: 28px; --r-pill: 100px;
+  --font-sans: "Google Sans", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Google Sans Flex", "Google Sans", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --bg: #131314; --bg-2: #333537; --panel: #1E1F20; --panel-2: #282A2C;
+  --border: #444746; --border-2: #8E918F;
+  --text: #E3E3E3; --text-dim: #C4C7C5; --text-mute: #A8ABA9;
+  --brand: #F28B82; --brand-hover: #F6A9A3; --brand-dim: #4B2224; --on-brand-dim: #FFDAD6; --text-on-brand: #3B0A0A;
+  --ok-text: #6DD58C; --ok-bg: #0F5223; --warn-text: #FDD663; --warn-bg: #5C4400;
+  --danger-text: #F2B8B5; --danger-bg: #8C1D18; --info-text: #A8C7FA; --info-bg: #0842A0;
+  --tag-gray-bg: #444746; --tag-gray-fg: #E3E3E3;
+  --state-hover: rgba(227, 227, 227, 0.08);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  color-scheme: dark;
+}
+}
+:root[data-theme="dark"] {
+  --bg: #131314; --bg-2: #333537; --panel: #1E1F20; --panel-2: #282A2C;
+  --border: #444746; --border-2: #8E918F;
+  --text: #E3E3E3; --text-dim: #C4C7C5; --text-mute: #A8ABA9;
+  --brand: #F28B82; --brand-hover: #F6A9A3; --brand-dim: #4B2224; --on-brand-dim: #FFDAD6; --text-on-brand: #3B0A0A;
+  --ok-text: #6DD58C; --ok-bg: #0F5223; --warn-text: #FDD663; --warn-bg: #5C4400;
+  --danger-text: #F2B8B5; --danger-bg: #8C1D18; --info-text: #A8C7FA; --info-bg: #0842A0;
+  --tag-gray-bg: #444746; --tag-gray-fg: #E3E3E3;
+  --state-hover: rgba(227, 227, 227, 0.08);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  color-scheme: dark;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+b, strong { font-weight: 500; }
+code { font-family: var(--font-mono); font-size: 13px; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; }
+img { max-width: 100%; }
+.icon { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.muted { color: var(--text-dim); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Top app bar: on the page colour, the product name as Google writes it */
+.appbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); background: var(--bg); }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: var(--text-on-brand); font: 700 16px var(--font-display); display: inline-flex; align-items: center; justify-content: center; }
+.brand-name { font-size: 22px; line-height: 28px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-name b { color: var(--text); font-weight: 500; }
+.appbar .spacer { flex: 1; }
+
+/* Shell: navigation drawer (contents) + content, full width */
+.shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); padding-right: max(16px, env(safe-area-inset-right)); }
+.drawer { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto; padding: 8px 12px 24px max(12px, env(safe-area-inset-left)); }
+.drawer h2 { font-size: 14px; font-weight: 500; color: var(--text-dim); margin: 8px 16px; }
+.drawer a { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-radius: var(--r-pill); color: var(--text); font-weight: 500; text-decoration: none; }
+.drawer a:hover { background: var(--state-hover); }
+.drawer a.on { background: var(--brand-dim); color: var(--on-brand-dim); font-weight: 700; }
+.main { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 0 0 48px; }
+
+/* Type: Material 3 roles, regular-weight titles */
+.display { font-family: var(--font-display); font-size: clamp(32px, 4vw, 45px); line-height: 1.15; }
+.headline { font-family: var(--font-display); font-size: 24px; line-height: 32px; }
+.title { font-size: 16px; line-height: 24px; font-weight: 500; }
+.lede { font-size: 16px; line-height: 24px; color: var(--text-dim); max-width: 72ch; }
+.small { font-size: 12px; line-height: 16px; color: var(--text-dim); }
+
+/* Surfaces: white rounded panels on the tonal page; filled tonal cards inside */
+.panel { background: var(--panel); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.panel-head { display: flex; flex-direction: column; gap: 4px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 40px 32px; }
+.hero-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.aside { background: var(--panel-2); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+.aside .k { font-size: 14px; font-weight: 500; color: var(--text-dim); margin-bottom: 8px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.kv:last-child { border-bottom: 0; }
+.kv b { text-align: right; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.card { background: var(--panel-2); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--brand-dim); color: var(--on-brand-dim); display: inline-flex; align-items: center; justify-content: center; }
+.card-icon .icon { width: 24px; height: 24px; }
+.kpi-label { font-size: 14px; font-weight: 500; color: var(--text-dim); }
+.kpi-value { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; }
+
+/* Chips (8px) and status tags (always a word) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid var(--border-2); color: var(--text-dim); font-weight: 500; white-space: nowrap; }
+.chip .icon { width: 18px; height: 18px; margin-left: -8px; }
+.chip.on { background: var(--brand-dim); color: var(--on-brand-dim); border-color: transparent; }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--tag-gray-bg); color: var(--tag-gray-fg); }
+.tag-ok { background: var(--ok-bg); color: var(--ok-text); }
+.tag-warn { background: var(--warn-bg); color: var(--warn-text); }
+.tag-danger { background: var(--danger-bg); color: var(--danger-text); }
+.tag-info { background: var(--info-bg); color: var(--info-text); }
+.tag-brand { background: var(--brand-dim); color: var(--on-brand-dim); }
+
+/* Buttons: filled, tonal, outlined, text (pill) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 24px; border-radius: var(--r-pill); border: 1px solid var(--border-2); background: transparent; color: var(--brand); font: 500 14px var(--font-sans); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--state-hover); text-decoration: none; }
+.btn .icon { width: 18px; height: 18px; margin-left: -8px; }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--text-on-brand); }
+.btn-primary:hover { background: var(--brand-hover); box-shadow: var(--shadow-sm); }
+.btn-tonal { background: var(--brand-dim); border-color: transparent; color: var(--on-brand-dim); }
+.btn-text { border-color: transparent; padding: 0 12px; }
+
+/* Steps, lists, tables, alerts */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; counter-reset: s; }
+.steps li { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--r); background: var(--panel-2); min-width: 0; }
+.steps li::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--text-on-brand); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; }
+.steps b { font-size: 16px; line-height: 24px; }
+.steps span { color: var(--text-dim); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 16px; align-items: flex-start; padding: 14px 4px; border-bottom: 1px solid var(--border); }
+.list li:last-child { border-bottom: 0; }
+.list .lead { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--panel-2); color: var(--text-dim); display: inline-flex; align-items: center; justify-content: center; font-weight: 500; }
+.list .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.list .txt b { font-size: 16px; line-height: 24px; }
+.list .txt span { color: var(--text-dim); }
+.table-card { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r); }
+.tbl { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-dim); white-space: nowrap; }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl tbody tr:hover { background: var(--panel-2); }
+.tbl .num { text-align: right; }
+.alert { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; border-radius: var(--r); background: var(--info-bg); color: var(--info-text); }
+.alert .icon { width: 24px; height: 24px; margin-top: -2px; }
+.alert-warn { background: var(--warn-bg); color: var(--warn-text); }
+.alert-ok { background: var(--ok-bg); color: var(--ok-text); }
+.alert-danger { background: var(--danger-bg); color: var(--danger-text); }
+
+/* Tabs (M3 primary) and segmented buttons */
+.tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+.tabs button { flex: none; position: relative; height: 48px; padding: 0 16px; border: 0; background: none; color: var(--text-dim); font: 500 14px var(--font-sans); cursor: pointer; }
+.tabs button:hover { background: var(--state-hover); }
+.tabs button[aria-selected="true"] { color: var(--brand); }
+.tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand); }
+.tab-panel[hidden] { display: none; }
+.segmented { display: inline-flex; flex: none; border: 1px solid var(--border-2); border-radius: var(--r-pill); overflow: hidden; }
+.segmented button { height: 36px; min-width: 52px; padding: 0 14px; border: 0; background: transparent; color: var(--text); font: 500 14px var(--font-sans); cursor: pointer; }
+.segmented button + button { border-left: 1px solid var(--border-2); }
+.segmented button[aria-pressed="true"] { background: var(--brand-dim); color: var(--on-brand-dim); }
+
+/* Two languages, always, one shown: <span lang="id">…</span><span lang="en">…</span>, switched by the ID/EN buttons. */
+:root:not([data-lang="en"]) .i18n [lang="en"] { display: none; }
+:root[data-lang="en"] .i18n [lang="id"] { display: none; }
+
+/* Responsive: one column under 860px, 16px gutters on a phone */
+@media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding-left: max(16px, env(safe-area-inset-left)); }
+  .drawer { display: none; }
+  .panel { padding: 20px; border-radius: 20px; }
+  .hero { padding: 24px 20px; }
+  .brand-name { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<style>
+/* Google colours instead of Shipper red (requested by the page owner) */
+:root { --brand: #0B57D0; --brand-hover: #0842A0; --brand-dim: #D3E3FD; --on-brand-dim: #041E49; --text-on-brand: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) { --brand: #A8C7FA; --brand-hover: #D3E3FD; --brand-dim: #0842A0; --on-brand-dim: #D3E3FD; --text-on-brand: #062E6F; }
+}
+:root[data-theme="dark"] { --brand: #A8C7FA; --brand-hover: #D3E3FD; --brand-dim: #0842A0; --on-brand-dim: #D3E3FD; --text-on-brand: #062E6F; }
+/* Page additions, built from the template tokens */
+
+.art .om [data-f="skin"] { fill: var(--brand-dim); }
+.art .om [data-s="skin"] { stroke: var(--brand-dim); }
+.art .om [data-s="line"] { stroke: var(--on-brand-dim); }
+.art .om [data-f="line"] { fill: var(--on-brand-dim); }
+.art .om [data-f="blue"] { fill: var(--info-bg); }
+.art .om [data-f="red"] { fill: var(--danger-bg); }
+.art .om [data-f="warm"] { fill: var(--warn-bg); }
+.art .om [data-f="white"] { fill: var(--panel); }
+.credit { font-size: 12px; line-height: 16px; color: var(--text-mute); }
+.art { width: 88px; height: 88px; flex: none; }
+.art .sk { fill: var(--brand-dim); stroke: var(--on-brand-dim); stroke-width: 1.6; stroke-linejoin: round; }
+.art .ln { fill: none; stroke: var(--on-brand-dim); stroke-width: 1.6; stroke-linecap: round; }
+.art .ar { fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.art .mask { fill: var(--info-bg); stroke: var(--on-brand-dim); stroke-width: 1.4; }
+.art .dot { fill: var(--on-brand-dim); }
+.art .water { fill: var(--info-bg); }
+.art .arm { fill: none; stroke: var(--on-brand-dim); stroke-width: 7; stroke-linecap: round; }
+.art .strap { fill: var(--text-mute); }
+.art .glass { fill: var(--info-bg); stroke: var(--on-brand-dim); stroke-width: 1.4; }
+.art .hose { fill: none; stroke: var(--text-mute); stroke-width: 4; stroke-linecap: round; }
+.art .tank { fill: var(--text-mute); }
+.art .ok-arc { fill: none; stroke: var(--ok-text); stroke-width: 4; }
+.art .warn-arc { fill: none; stroke: var(--danger-text); stroke-width: 4; }
+.art .needle { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; }
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.fig { display: flex; gap: 14px; align-items: flex-start; background: var(--panel-2); border-radius: var(--r); padding: 16px; min-width: 0; }
+.fig .art { width: 72px; height: 72px; background: var(--panel); border-radius: 12px; padding: 6px; }
+.fig .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fig .txt span { color: var(--text-dim); }
+.fig .txt .mean { color: var(--text); }
+
+/* ---------- Responsive reading layer ---------- */
+.main { max-width: 1120px; width: 100%; margin: 0 auto; }
+[hidden] { display: none !important; }
+.search input::-webkit-search-cancel-button { display: none; }
+section.panel { scroll-margin-top: 80px; }
+.hit { background: var(--warn-bg); color: var(--warn-text); border-radius: 4px; transition: background .6s; }
+.iconbtn { width: 48px; height: 48px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.iconbtn:hover { background: var(--state-hover); }
+.iconbtn .icon { width: 24px; height: 24px; }
+.kbd { font: 500 12px var(--font-sans); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border-2); color: var(--text-dim); }
+.appbar { transition: transform .2s ease; }
+.appbar .find { display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--panel); color: var(--text-dim); font: 400 14px var(--font-sans); cursor: pointer; min-width: 260px; }
+.appbar .find .kbd { margin-left: auto; }
+.chips a.chip { text-decoration: none; }
+.panel-head .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+
+/* Day-of mode */
+.daybar { display: none; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: var(--r); background: var(--brand-dim); color: var(--on-brand-dim); }
+.daybar .grow { flex: 1; min-width: 180px; }
+body.dayof .daybar { display: flex; }
+body.dayof .main > section.panel:not([data-day]) { display: none; }
+body.dayof .drawer a[data-off] { display: none; }
+
+/* Checklist */
+.checklist li { padding: 0; }
+.chk { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 10px 4px; border: 0; background: transparent; color: var(--text); font: 400 15px/22px var(--font-sans); text-align: left; cursor: pointer; border-radius: 12px; }
+.chk:hover { background: var(--state-hover); }
+.chk .box { width: 28px; height: 28px; flex: none; border-radius: 8px; border: 2px solid var(--border-2); display: inline-flex; align-items: center; justify-content: center; color: transparent; }
+.chk .box .icon { width: 20px; height: 20px; }
+.chk[aria-checked="true"] .box { background: var(--brand); border-color: var(--brand); color: var(--text-on-brand); }
+.chk[aria-checked="true"] .lbl { color: var(--text-mute); text-decoration: line-through; }
+.chkhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.meter { flex: 1; min-width: 140px; height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .3s; }
+
+/* Bottom bar (phone and small tablet only) */
+.bbar { display: none; }
+
+/* Sheet: contents, search and tools */
+.scrim { position: fixed; inset: 0; z-index: 30; background: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.scrim.on { opacity: .36; pointer-events: auto; }
+.sheet { position: fixed; z-index: 31; left: 50%; top: 8vh; width: min(640px, calc(100vw - 32px)); max-height: 84vh; transform: translate(-50%, 12px); opacity: 0; visibility: hidden;
+  display: flex; flex-direction: column; background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); transition: transform .22s ease, opacity .18s, visibility .22s; }
+.sheet.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.sheet .grab { display: none; }
+.sheet-head { padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
+.sheet-top { display: flex; align-items: center; gap: 8px; }
+.sheet-top .headline { flex: 1; font-size: 22px; line-height: 28px; }
+.search { position: relative; }
+.search .icon { position: absolute; left: 16px; top: 14px; color: var(--text-dim); }
+.search input { width: 100%; height: 52px; border: 0; border-radius: var(--r-pill); background: var(--panel-2); color: var(--text); font: 400 16px var(--font-sans); padding: 0 48px; outline: none; }
+.search input:focus-visible { outline: 2px solid var(--brand); }
+.search .clear { position: absolute; right: 2px; top: 2px; }
+.sheet-body { overflow-y: auto; padding: 4px 16px 16px; overscroll-behavior: contain; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.tool { min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: var(--r); border: 0; background: var(--panel-2); color: var(--text); font: 500 14px/20px var(--font-sans); text-align: left; cursor: pointer; }
+.tool .icon { color: var(--brand); }
+.tool[aria-pressed="true"] { background: var(--brand-dim); color: var(--on-brand-dim); }
+.tool.sos { background: var(--danger-bg); color: var(--danger-text); }
+.tool.sos .icon { color: inherit; }
+.toc h3 { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-dim); margin: 16px 12px 4px; }
+.toc a, .results button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border-radius: 12px; color: var(--text); text-decoration: none; font: 400 15px/20px var(--font-sans); border: 0; background: transparent; width: 100%; text-align: left; cursor: pointer; }
+.toc a:hover, .results button:hover { background: var(--state-hover); }
+.toc a.on { background: var(--brand-dim); color: var(--on-brand-dim); font-weight: 500; }
+.toc .n, .results .n { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--panel-2); color: var(--text-dim); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+.toc a.on .n { background: var(--brand); color: var(--text-on-brand); }
+.toc .day { margin-left: auto; color: var(--brand); }
+.results button { align-items: flex-start; }
+.results .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.results .s { color: var(--text-dim); font-size: 13px; line-height: 18px; }
+.results mark { background: var(--warn-bg); color: var(--warn-text); border-radius: 3px; }
+.empty { padding: 24px 12px; color: var(--text-dim); text-align: center; }
+.sheet-foot { display: flex; align-items: center; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); flex-wrap: wrap; }
+.sheet-foot .grow { flex: 1; }
+
+/* Signal trainer */
+.trainer { position: fixed; z-index: 33; left: 50%; top: 50%; width: min(520px, calc(100vw - 32px)); max-height: 92vh; transform: translate(-50%, -48%); opacity: 0; visibility: hidden;
+  display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); transition: transform .2s, opacity .18s, visibility .2s; overflow-y: auto; }
+.trainer.on { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
+.tr-top { display: flex; align-items: center; gap: 8px; }
+.tr-top .grow { flex: 1; }
+.tr-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 16px; border-radius: var(--r); background: var(--panel-2); touch-action: pan-y; user-select: none; }
+.tr-stage .art { width: 168px; height: 168px; background: var(--panel); border-radius: 24px; padding: 12px; }
+.tr-ans { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-height: 92px; }
+.tr-ans b { font-size: 20px; line-height: 28px; font-weight: 400; font-family: var(--font-display); }
+.tr-ans .how { color: var(--text-dim); }
+.tr-ans.hide > * { visibility: hidden; }
+.tr-ans .q { visibility: visible !important; color: var(--text-dim); }
+.tr-ctl { display: flex; align-items: center; gap: 8px; }
+.tr-ctl .btn { flex: 1; height: 52px; }
+.tr-known { display: flex; align-items: center; gap: 12px; }
+.tr-known .meter { height: 6px; }
+
+/* Snackbar */
+.snack { position: fixed; z-index: 32; left: 50%; bottom: 24px; transform: translate(-50%, 24px); opacity: 0; visibility: hidden; width: min(560px, calc(100vw - 24px));
+  display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 12px; background: var(--text); color: var(--bg); transition: transform .2s, opacity .2s, visibility .2s; }
+.snack.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.snack .grow { flex: 1; font-size: 14px; line-height: 20px; }
+.snack button { height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--brand-dim); font: 500 14px var(--font-sans); cursor: pointer; }
+.snack .iconbtn { color: var(--bg); width: 40px; height: 40px; }
+
+/* Large desktop: roomier reading */
+@media (min-width: 1280px) {
+  body { font-size: 15px; line-height: 22px; }
+}
+
+/* Tablet with drawer (861-1100): keep drawer, hide the long search label */
+@media (max-width: 1100px) {
+  .appbar .find { min-width: 0; }
+  .appbar .find .lbl, .appbar .find .kbd { display: none; }
+}
+
+/* Phone and small tablet: bottom bar becomes the navigation */
+@media (max-width: 860px) {
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); font-size: 15px; line-height: 22px; }
+  .appbar .find { display: none; }
+  .appbar.hide { transform: translateY(-100%); }
+  section.panel { scroll-margin-top: 16px; }
+  .bbar { display: flex; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; align-items: center; gap: 4px;
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: var(--panel); border-top: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .bbar .prog { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--brand); border-radius: 0 2px 2px 0; }
+  .bbar .cur { flex: 1; min-width: 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 16px; border: 0; border-radius: var(--r-pill);
+    background: var(--panel-2); color: var(--text); text-align: left; cursor: pointer; font-family: var(--font-sans); }
+  .bbar .cur .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .bbar .cur .st { font-size: 12px; line-height: 16px; color: var(--brand); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bbar .cur .ti { font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bbar .sos { background: var(--danger-bg); color: var(--danger-text); }
+  .snack { bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+  /* Sheet slides up from the bottom, thumb reachable */
+  .sheet { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 90vh; border-radius: var(--r-lg) var(--r-lg) 0 0; transform: translateY(100%); opacity: 1; }
+  .sheet.on { transform: translateY(0); }
+  .sheet .grab { display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--border-2); margin: 10px auto 0; }
+  .trainer { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 96vh; border-radius: var(--r-lg) var(--r-lg) 0 0; transform: translateY(100%); padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .trainer.on { transform: translateY(0); }
+
+  .hero { gap: 20px; }
+  .hero .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
+  .hero .chips .chip { flex: none; height: 40px; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .shell { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  .main { gap: 8px; }
+  .panel { padding: 20px 16px; border-radius: 20px; gap: 16px; }
+  .hero { padding: 24px 16px; }
+  .hero .chips { margin: 0 -16px; padding: 0 16px 4px; }
+  .display { font-size: 30px; line-height: 36px; }
+  .headline { font-size: 22px; line-height: 28px; }
+  .brand-name { font-size: 16px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .steps li { flex-direction: row; align-items: flex-start; flex-wrap: wrap; column-gap: 12px; }
+  .steps li::before { flex: none; }
+  .steps li > b { flex: 1; min-width: 0; align-self: center; }
+  .steps li > span { flex-basis: 100%; padding-left: 44px; }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fig { flex-direction: column; align-items: center; text-align: center; padding: 12px 10px; gap: 10px; }
+  .fig .art { width: 84px; height: 84px; }
+  .list li { gap: 12px; }
+  .list .lead { width: 32px; height: 32px; font-size: 13px; }
+  .card { padding: 16px; }
+  .alert { padding: 14px 16px; gap: 12px; }
+  .table-card { border: 0; overflow: visible; }
+  .tbl thead { display: none; }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+  .tbl tr { background: var(--panel-2); border-radius: var(--r); padding: 12px 16px; margin-bottom: 8px; }
+  .tbl td { border: 0; padding: 2px 0; }
+  .tbl td:first-child { white-space: normal; font-size: 16px; margin-bottom: 4px; }
+  .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .appbar, .sheet, .trainer, .scrim, .snack, .meter i { transition: none; }
+}
+
+@media (max-width: 480px) { .appbar .tag { display: none; } }
+.byline { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r); background: var(--brand-dim); color: var(--on-brand-dim); }
+.stage { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--brand); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text-dim); }
+.card h3 { display: flex; align-items: center; gap: 8px; }
+.ok-ic { color: var(--ok-text); } .no-ic { color: var(--danger-text); }
+.tbl td:first-child { font-weight: 500; white-space: nowrap; }
+.sources { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text-dim); }
+</style>
+</head>
+<body class="i18n">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 5.99 19.53 19H4.47L12 5.99M12 2 1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></symbol>
+
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></symbol>
+</svg>
+<header class="appbar">
+  <div class="brand"><span class="brand-logo">R</span><span class="brand-name">Handbook <b>Discovery Diving</b></span></div>
+  <div class="spacer"></div>
+  <button type="button" class="find" data-tool="search" aria-label="Cari / Search"><svg class="icon " aria-hidden="true"><use href="#i-search"/></svg><span class="lbl"><span lang="id">Cari di handbook</span><span lang="en">Search the handbook</span></span><span class="kbd">/</span></button>
+  <div class="segmented" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-set-lang="id" aria-pressed="true">ID</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<div class="shell">
+  <nav class="drawer" aria-label="Isi halaman / Contents"><a href="#ringkasan" class="on"><span lang="id">Ringkasan</span><span lang="en">Overview</span></a><h2><span lang="id">Tahap 1 · Pahami</span><span lang="en">Stage 1 · Understand</span></h2><a href="#aturan"><span lang="id">1. Aturan emas</span><span lang="en">1. Golden rules</span></a><a href="#apa"><span lang="id">2. Apa itu discovery diving</span><span lang="en">2. What is discovery diving</span></a><h2><span lang="id">Tahap 2 · Sebelum berangkat</span><span lang="en">Stage 2 · Before the trip</span></h2><a href="#persiapan"><span lang="id">3. Persiapan</span><span lang="en">3. Preparation</span></a><a href="#laut"><span lang="id">4. Cuaca dan laut</span><span lang="en">4. Weather and sea</span></a><h2><span lang="id">Tahap 3 · Pelajari di rumah</span><span lang="en">Stage 3 · Learn at home</span></h2><a href="#sinyal"><span lang="id">5. Hand signals</span><span lang="en">5. Hand signals</span></a><a href="#skill"><span lang="id">6. Skill dasar</span><span lang="en">6. Basic skills</span></a><a href="#dodont"><span lang="id">7. Do & don't</span><span lang="en">7. Do & don't</span></a><h2><span lang="id">Tahap 4 · Hari H</span><span lang="en">Stage 4 · Dive day</span></h2><a href="#hari-h"><span lang="id">8. Sebelum turun</span><span lang="en">8. Before you descend</span></a><a href="#pro"><span lang="id">9. Kayak pro</span><span lang="en">9. Like a pro</span></a><a href="#masalah"><span lang="id">10. Kalau ada masalah</span><span lang="en">10. If something goes wrong</span></a><h2><span lang="id">Tahap 5 · Setelah menyelam</span><span lang="en">Stage 5 · After the dive</span></h2><a href="#setelah"><span lang="id">11. Setelah menyelam</span><span lang="en">11. After the dive</span></a><a href="#checklist"><span lang="id">12. Checklist</span><span lang="en">12. Checklist</span></a></nav>
+  <main class="main">
+<div class="daybar" role="status"><svg class="icon " aria-hidden="true"><use href="#i-bolt"/></svg><span class="grow"><span lang="id"><b>Mode hari H aktif.</b> Hanya bagian penting yang ditampilkan.</span><span lang="en"><b>Dive-day mode is on.</b> Only the key sections are shown.</span></span>
+  <button type="button" class="btn" data-tool="dayof"><span lang="id">Tampilkan semua</span><span lang="en">Show everything</span></button></div>
+<section class="panel hero" id="ringkasan">
+  <div class="hero-copy">
+    <h1 class="display"><span lang="id">Menyelam dengan aman, tenang, dan terlihat seperti pro</span><span lang="en">Dive safe, calm, and looking like a pro</span></h1>
+    <p class="lede"><span lang="id">Bekal untuk discovery diving di mana pun. Baca berurutan per tahap sebelum berangkat, lalu nyalakan mode hari H di pagi sebelum menyelam.</span><span lang="en">Your kit for a discovery dive anywhere. Read it in stage order before the trip, then switch on dive-day mode on the morning of the dive.</span></p>
+    <div class="byline"><svg class="icon " aria-hidden="true"><use href="#i-verified"/></svg><span><span lang="id">Handbook oleh <b>Redy Apriyadi</b>, Certified PADI Advanced Open Water Diver (PADI No. 2401AF6324)</span><span lang="en">Handbook by <b>Redy Apriyadi</b>, Certified PADI Advanced Open Water Diver (PADI No. 2401AF6324)</span></span></div>
+    <div class="chips"><a class="chip" href="#aturan" data-go="aturan"><span lang="id">1 Pahami</span><span lang="en">1 Understand</span></a><a class="chip" href="#persiapan" data-go="persiapan"><span lang="id">2 Persiapan</span><span lang="en">2 Prepare</span></a><a class="chip" href="#sinyal" data-go="sinyal"><span lang="id">3 Pelajari</span><span lang="en">3 Learn</span></a><a class="chip" href="#hari-h" data-go="hari-h"><span lang="id">4 Hari H</span><span lang="en">4 Dive day</span></a><a class="chip" href="#setelah" data-go="setelah"><span lang="id">5 Setelah</span><span lang="en">5 After</span></a></div>
+    <div class="chips"><button type="button" class="btn btn-primary" data-tool="dayof" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-bolt"/></svg><span lang="id">Mode hari H</span><span lang="en">Dive-day mode</span></button><button type="button" class="btn" data-tool="trainer"><svg class="icon " aria-hidden="true"><use href="#i-thumb"/></svg><span lang="id">Latihan sinyal</span><span lang="en">Practise signals</span></button></div>
+  </div>
+  <div class="aside">
+    <span class="k"><span lang="id">Sekilas</span><span lang="en">At a glance</span></span>
+    <div class="kv"><span class="muted"><span lang="id">Didampingi</span><span lang="en">Led by</span></span><b><span lang="id">Instruktur dive center</span><span lang="en">Dive center instructor</span></b></div>
+    <div class="kv"><span class="muted">Buddy</span><b>Redy (AOW)</b></div>
+    <div class="kv"><span class="muted"><span lang="id">Baca ulang di hari H</span><span lang="en">Reread on dive day</span></span><b><span lang="id">Pakai mode hari H</span><span lang="en">Use dive-day mode</span></b></div>
+  </div>
+</section>
+<section class="panel" id="aturan" data-day><div class="panel-head"><span class="stage"><span lang="id">Tahap 1 · Pahami</span><span lang="en">Stage 1 · Understand</span></span><h2 class="headline"><span lang="id">1. Aturan emas</span><span lang="en">1. Golden rules</span></h2><p class="muted"><span lang="id">Kalau hanya ingat satu bagian, ingat ini.</span><span lang="en">If you remember one section, make it this one.</span></p></div><ul class="list"><li><span class="lead">1</span><div class="txt"><b><span lang="id">Jangan pernah tahan napas</span><span lang="en">Never hold your breath</span></b><span><span lang="id">Napas pelan, dalam, terus-menerus. Menahan napas saat naik bisa melukai paru-paru.</span><span lang="en">Breathe slowly, deeply, continuously. Holding your breath while ascending can injure your lungs.</span></span></div></li><li><span class="lead">2</span><div class="txt"><b><span lang="id">Equalize sejak awal dan sering</span><span lang="en">Equalize early and often</span></b><span><span lang="id">Setiap turun sekitar 1 m. Jangan tunggu telinga sakit.</span><span lang="en">About every metre down. Don't wait for ear pain.</span></span></div></li><li><span class="lead">3</span><div class="txt"><b><span lang="id">Selalu dekat instruktur</span><span lang="en">Stay close to the instructor</span></b><span><span lang="id">Tetap dalam pandangan dan cukup dekat untuk diraih dalam beberapa detik. Ikuti posisi yang diminta instruktur.</span><span lang="en">Stay in sight and close enough to be reached within seconds. Follow the position the instructor asks for.</span></span></div></li><li><span class="lead">4</span><div class="txt"><b><span lang="id">Ada masalah? Stop, napas, beri sinyal</span><span lang="en">Problem? Stop, breathe, signal</span></b><span><span lang="id">Jangan pernah naik ke permukaan sendiri dengan cepat.</span><span lang="en">Never shoot to the surface on your own.</span></span></div></li><li><span class="lead">5</span><div class="txt"><b><span lang="id">Lihat, jangan sentuh</span><span lang="en">Look, don't touch</span></b><span><span lang="id">Karang dan biota bisa melukai dan mudah rusak.</span><span lang="en">Coral and marine life can hurt you and are easily damaged.</span></span></div></li></ul></section>
+<section class="panel" id="apa"><div class="panel-head"><span class="stage"><span lang="id">Tahap 1 · Pahami</span><span lang="en">Stage 1 · Understand</span></span><h2 class="headline"><span lang="id">2. Apa itu discovery diving</span><span lang="en">2. What is discovery diving</span></h2><p class="muted"><span lang="id">Menyelam tanpa lisensi, selalu bersama instruktur.</span><span lang="en">Diving without a licence, always with an instructor.</span></p></div><ol class="steps"><li><b><span lang="id">Form medis</span><span lang="en">Medical form</span></b><span><span lang="id">Isi jujur di dive center.</span><span lang="en">Fill it in honestly at the dive center.</span></span></li><li><b><span lang="id">Briefing</span><span lang="en">Briefing</span></b><span><span lang="id">Teori singkat dari instruktur.</span><span lang="en">Short theory from the instructor.</span></span></li><li><b><span lang="id">Latihan di air dangkal</span><span lang="en">Shallow-water practice</span></b><span><span lang="id">Coba napas dan skill dasar.</span><span lang="en">Try breathing and basic skills.</span></span></li><li><b><span lang="id">Menyelam di laut</span><span lang="en">Open-water dive</span></b><span><span lang="id">Dipandu instruktur dari awal sampai akhir.</span><span lang="en">Led by the instructor from start to finish.</span></span></li></ol></section>
+<section class="panel" id="persiapan"><div class="panel-head"><span class="stage"><span lang="id">Tahap 2 · Sebelum berangkat</span><span lang="en">Stage 2 · Before the trip</span></span><h2 class="headline"><span lang="id">3. Persiapan</span><span lang="en">3. Preparation</span></h2><p class="muted"><span lang="id">Mulai 2 minggu sebelum berangkat sampai H-1.</span><span lang="en">From 2 weeks before the trip to the day before.</span></p></div><div class="cards"><div class="card"><h3 class="title"><span lang="id">Kesehatan</span><span lang="en">Health</span></h3><ul><li><span lang="id">Isi form medis dengan jujur.</span><span lang="en">Fill in the medical form honestly.</span></li><li><span lang="id">Riwayat asma, jantung, epilepsi, operasi telinga/sinus, atau hamil: konsultasi dokter dulu.</span><span lang="en">History of asthma, heart issues, epilepsy, ear/sinus surgery, or pregnancy: see a doctor first.</span></li><li><span lang="id">Pilek atau flu di hari H = tidak menyelam.</span><span lang="en">A cold or flu on dive day = no dive.</span></li><li><span lang="id">Tidur cukup. Tanpa alkohol 24 jam sebelumnya.</span><span lang="en">Sleep well. No alcohol for 24 hours before.</span></li></ul></div><div class="card"><h3 class="title"><span lang="id">Latihan di rumah</span><span lang="en">Practice at home</span></h3><ul><li><span lang="id">Biasakan diri di air: berenang santai atau snorkeling.</span><span lang="en">Get comfortable in water: easy swimming or snorkelling.</span></li><li><span lang="id">Latih equalizing: pencet hidung, tiup pelan sampai telinga "pop". Jangan dipaksa.</span><span lang="en">Practise equalizing: pinch your nose, blow gently until your ears "pop". Never force it.</span></li><li><span lang="id">Hafalkan hand signals (bagian 5).</span><span lang="en">Learn the hand signals (section 5).</span></li></ul></div><div class="card"><h3 class="title"><span lang="id">Barang bawaan</span><span lang="en">Packing</span></h3><ul><li><span lang="id">Baju renang, rash guard, handuk cepat kering.</span><span lang="en">Swimsuit, rash guard, quick-dry towel.</span></li><li><span lang="id">Sunscreen ramah karang (reef-safe).</span><span lang="en">Reef-safe sunscreen.</span></li><li><span lang="id">Obat anti mabuk laut.</span><span lang="en">Seasickness tablets.</span></li><li><span lang="id">Dry bag untuk HP dan dompet.</span><span lang="en">Dry bag for phone and wallet.</span></li><li><span lang="id">Uang tunai secukupnya. ATM di pulau terbatas.</span><span lang="en">Enough cash. ATMs on the island are limited.</span></li><li><span lang="id">Kartu identitas dan bukti booking dive center.</span><span lang="en">ID card and dive center booking.</span></li></ul></div></div></section>
+<section class="panel" id="laut"><div class="panel-head"><span class="stage"><span lang="id">Tahap 2 · Sebelum berangkat</span><span lang="en">Stage 2 · Before the trip</span></span><h2 class="headline"><span lang="id">4. Cuaca dan kondisi laut</span><span lang="en">4. Weather and sea conditions</span></h2><p class="muted"><span lang="id">Laut tidak bisa diatur. Rencanakan dengan ruang cadangan.</span><span lang="en">You can't control the sea. Plan with room to spare.</span></p></div><div class="alert alert-warn"><svg class="icon " aria-hidden="true"><use href="#i-warning"/></svg><div><span lang="id"><b>Siapkan buffer waktu.</b> Saat musim ombak, kapal dan dive bisa dibatalkan. Jangan jadwalkan kerja mepet setelah trip. Jika pulang naik pesawat, jadwalkan penerbangan minimal 18 jam setelah dive terakhir (12 jam jika hanya satu dive), lalu tambah cadangan untuk kapal yang batal.</span><span lang="en"><b>Leave a time buffer.</b> In rough-sea season, boats and dives can be cancelled. Don't schedule work right after the trip. If you fly home, book the flight at least 18 hours after your last dive (12 hours after a single dive), plus extra time in case a boat is cancelled.</span></div></div><ul class="list"><li><span class="lead"><svg class="icon " aria-hidden="true"><use href="#i-info"/></svg></span><div class="txt"><b><span lang="id">Pantau prakiraan cuaca dan gelombang</span><span lang="en">Check the weather and wave forecast</span></b><span><span lang="id">Beberapa hari sebelum berangkat, termasuk info kapal penyeberangan.</span><span lang="en">A few days before leaving, including ferry updates.</span></span></div></li><li><span class="lead"><svg class="icon " aria-hidden="true"><use href="#i-info"/></svg></span><div class="txt"><b><span lang="id">Dive bisa batal atau pindah spot</span><span lang="en">Dives may be cancelled or moved</span></b><span><span lang="id">Terima keputusan dive center. Keselamatan dulu.</span><span lang="en">Accept the dive center's call. Safety first.</span></span></div></li><li><span class="lead"><svg class="icon " aria-hidden="true"><use href="#i-info"/></svg></span><div class="txt"><b><span lang="id">Visibility bisa turun</span><span lang="en">Visibility may drop</span></b><span><span lang="id">Hujan dan ombak membuat air keruh. Tetap tenang.</span><span lang="en">Rain and waves cloud the water. Stay calm.</span></span></div></li><li><span class="lead"><svg class="icon " aria-hidden="true"><use href="#i-info"/></svg></span><div class="txt"><b><span lang="id">Tanyakan suhu air</span><span lang="en">Ask about water temperature</span></b><span><span lang="id">Menentukan tebal wetsuit. Dive center biasanya menyediakan.</span><span lang="en">It decides wetsuit thickness. Dive centers usually provide one.</span></span></div></li><li><span class="lead"><svg class="icon " aria-hidden="true"><use href="#i-info"/></svg></span><div class="txt"><b><span lang="id">Siap mabuk laut</span><span lang="en">Expect seasickness</span></b><span><span lang="id">Minum obat anti mabuk sebelum naik kapal dive.</span><span lang="en">Take seasickness tablets before boarding the dive boat.</span></span></div></li></ul></section>
+<section class="panel" id="sinyal" data-day><div class="panel-head"><span class="stage"><span lang="id">Tahap 3 · Pelajari di rumah</span><span lang="en">Stage 3 · Learn at home</span></span><h2 class="headline"><span lang="id">5. Hand signals</span><span lang="en">5. Hand signals</span></h2><p class="muted"><span lang="id">Di bawah air tidak bisa bicara. Latih sinyal ini bersama Redy sebelum berangkat.</span><span lang="en">You can't talk underwater. Practise these with Redy before the trip.</span></p></div><div><button type="button" class="btn btn-primary" data-tool="trainer"><svg class="icon " aria-hidden="true"><use href="#i-thumb"/></svg><span lang="id">Latihan sinyal seperti kartu hafalan</span><span lang="en">Practise with flashcards</span></button></div><div class="figs"><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="OK"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="0" width="64" height="64" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" data-s="skin" stroke-miterlimit="10" stroke-width="1.8" d="M56.4257,39.17c0.03-0.18,0.03-0.36,0.03-0.55 c0,0,0.33-21.03,0.3-21.34c-0.19-1.94-1.92-3.36-3.86-3.17c-1.94,0.19-3.36,1.91-3.17,3.86l0.7104,13.2212 c-1.42-5.66-5.6404-21.6412-5.7304-21.8712c-0.68-1.83-2.71-2.76-4.54-2.08c-1.83,0.69-2.75,2.72-2.07,4.55l1.7127,6.7546 L42.3757,28.68v-0.01c-2.6-4.36-10.55-17.72-10.71-17.93c-1.18-1.55-3.4-1.85-4.95-0.67c-1.55,1.17-1.86,3.39-0.68,4.94 l5.3325,9.1368l7.5566,13.0352l-6.2691-7.432c-0.16-0.27-0.36-0.51-0.59-0.72c-0.55-0.51-1.22-0.81-1.92-0.91 c-0.59-0.19-1.22-0.23-1.87-0.11l-10.0796,1.47c-0.32,0-0.63,0.04-0.93,0.12c-1.88,0.51-2.99,2.45-2.48,4.33 c0.51,1.89,2.45,3,4.34,2.48l8.8796-1.3l5.651,7.1064c-1.3254,3.8368-1.2485,6.1236-3.2986,7.1812 c-3.9119-1.3794-7.9247-1.9453-7.9247-1.9453V42.06c0.04-0.31,0.04-0.62,0-0.93c-0.26-1.93-2.03-3.29-3.96-3.03 c-1.94,0.25-3.3,2.03-3.04,3.96v8.14l0.0716,0.2227c0.0875,1.9615,0.7117,3.8226,1.5117,4.4226 c1.1808,1.3968,3.0242,3.1904,4.9271,5.0504c4.3858,3.3314,10.4516,6.0706,15.5078,5.8058 c11.0842,0,20.0698-8.9855,20.0698-20.0698c0-2.2878-0.3798-4.4198-1.0843-6.4559"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.4577,50.2v-8.14 c-0.26-1.93,1.1-3.71,3.04-3.96c1.93-0.26,3.7,1.1,3.96,3.03c0.04,0.31,0.04,0.62,0,0.93v5.3923"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M56.4614,39.1759 c0.7045,2.036,1.0843,4.1681,1.0843,6.4559c0,11.0842-8.9855,20.0698-20.0698,20.0698c-5.0562,0.2648-11.122-2.4744-15.5078-5.8058 c-1.9029-1.86-3.7464-3.6536-4.9271-5.0504c-0.8-0.6-1.4242-2.4611-1.5117-4.4226"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M33.681,42.2164 c-1.3254,3.8368-1.2485,6.1236-3.2986,7.1812c-3.9119-1.3794-7.9247-1.9453-7.9247-1.9453"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28.03,35.11l-8.8796,1.3 c-1.89,0.52-3.83-0.59-4.34-2.48c-0.51-1.88,0.6-3.82,2.48-4.33c0.3-0.08,0.61-0.12,0.93-0.12L28.3,28.01 c0.65-0.12,1.28-0.08,1.87,0.11"/>
+    <line x1="33.681" x2="28.03" y1="42.2164" y2="35.11" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M30.17,28.12 c0.7,0.1,1.37,0.4,1.92,0.91c0.23,0.21,0.43,0.45,0.59,0.72l6.2691,7.432"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M31.3925,24.1468 L26.06,15.01c-1.18-1.55-0.87-3.77,0.68-4.94c1.55-1.18,3.77-0.88,4.95,0.67c0.16,0.21,8.11,13.57,10.71,17.93v0.01"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M50.4604,31.1912 C49.0404,25.5312,44.82,9.55,44.73,9.32c-0.68-1.83-2.71-2.76-4.54-2.08c-1.83,0.69-2.75,2.72-2.07,4.55l1.7127,6.7546"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M49.75,17.97 c-0.19-1.95,1.23-3.67,3.17-3.86c1.94-0.19,3.67,1.23,3.86,3.17c0.03,0.31-0.3,21.34-0.3,21.34c0,0.19,0,0.37-0.03,0.55"/>
+    <line x1="41.8254" x2="45.4061" y1="27.7921" y2="33.4468" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">OK</span><span lang="en">OK</span></b><span><span lang="id">Jempol dan telunjuk membentuk lingkaran, tiga jari lain lurus.</span><span lang="en">Thumb and index finger form a circle, other three fingers straight.</span></span><span class="mean"><span lang="id">Saya baik-baik saja. Juga jawaban saat ditanya "OK?"</span><span lang="en">I'm fine. Also the answer when asked "OK?"</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Something's wrong"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="6" y="4" width="52" height="52" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M41.7659,13.7375c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075c1.9293-0.284,3.7236,1.0498,4.0075,2.9792 c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336l0.2571,18.9983l-0.0217,4.3248L48.8247,23.967 c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075s3.7236,1.0498,4.0075,2.9792c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336L56,36.8711 l-0.0526,10.0853c-0.4248,8.3102-7.7519,13.6293-16.06,13.2046c-4.7918-0.2654-9.32-2.2781-12.7278-5.6572 C24.2418,51.4134,17.074,42.969,17.074,42.969c-1.4629-2.1582-0.3282-5.4939,0.8007-4.6726l9.8756,4.6509l0.0389-5.3996 l-0.0389,5.3996l0.0389-5.3996l-0.0395-21.8505c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075s3.7236,1.0498,4.0075,2.9792 c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336l0.0947,6.9994l0.1861,10.6365l-0.3671-22.1928 c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075c1.9293-0.284,3.7236,1.0498,4.0075,2.9792c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336 l0.2064,24.016"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M41.7659,13.7375 c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075c1.9293-0.284,3.7236,1.0498,4.0075,2.9792c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336 l0.2571,18.9983l-0.0048,0.9513l-0.1928-9.6253c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075s3.7236,1.0498,4.0075,2.9792 c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336L56,36.8711l-0.0526,10.0853c-0.4248,8.3102-7.7519,13.6293-16.06,13.2046 c-4.7918-0.2654-9.32-2.2781-12.7278-5.6572C24.2418,51.4134,17.074,42.969,17.074,42.969 c-1.4629-2.1582-0.3282-5.4939,0.8007-4.6726l9.8756,4.6509l0.0389-5.3996l-0.0389,5.3996l0.0389-5.3996l-0.0395-21.8505 c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075s3.7236,1.0498,4.0075,2.9792c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336l0.0947,6.9994 l0.1861,10.6365l-0.3671-22.1928c-0.284-1.9293,1.0499-3.7236,2.9792-4.0075c1.9293-0.284,3.7236,1.0498,4.0075,2.9792 c0.0455,0.3093,0.0498,0.6232,0.0126,0.9336l0.1758,20.4538"/>
+  </g>
+</svg><path class="ar" d="M6 18 Q2 26 6 34 M58 18 Q62 26 58 34"/></svg><div class="txt"><b><span lang="id">Ada masalah</span><span lang="en">Something's wrong</span></b><span><span lang="id">Telapak terbuka, digoyang kiri-kanan, lalu tunjuk sumber masalah.</span><span lang="en">Flat hand rocking side to side, then point at the problem.</span></span><span class="mean"><span lang="id">Saya tidak OK. Contoh: tunjuk telinga.</span><span lang="en">I'm not OK. Example: point at your ear.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Up"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="4" width="56" height="56" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <polygon data-f="skin" stroke="none" points="37.088,11.2316 34.166,11.8766 19,29.2096 11.667,42.2686 13.666,53.5426 26.604,60.6126 36.229,60.5716 50.271,60.7796 52.666,59.2096 53.416,55.3766 52.666,53.7926 56.25,53.7096 57.583,52.0426 58.416,49.7096 56.833,46.7096 58.416,46.0426 60.333,43.3766 59.416,40.6266 56.916,39.4596 58.083,37.2926 58.25,33.8766 55.666,32.3766 42.5,31.8766 41.666,31.2096 40.812,30.6126 31.687,30.6126 31.75,28.8766 35.666,19.2926 37.333,14.7096"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M35.236,59.6006h-9 c-8.321,0-14-6.681-14-15c0.0204-4.7991,1.7993-9.4241,5-13"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M34.625,31.6006h-4.389 l7-18c0.811-2.084-2.79-3.8-5-1l-15,19"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M37.448,35.1006 c0.1527,2.0638,1.9342,3.6226,4,3.5h13c1.933,0.2578,3.709-1.1001,3.9669-3.0331s-1.1001-3.709-3.0331-3.9669 c-0.3099-0.0413-0.6238-0.0413-0.9337,0h-13C39.3822,31.478,37.6007,33.0368,37.448,35.1006z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M38.305,56.4366 c0.1527,2.0638,1.9342,3.6226,4,3.5h7c1.933,0.2578,3.709-1.1001,3.9669-3.0331s-1.1001-3.709-3.0331-3.9669 c-0.3099-0.0413-0.6238-0.0413-0.9337,0h-7C40.2392,52.814,38.4577,54.3728,38.305,56.4366z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M33.236,42.4366 c0.1527,2.0638,1.9342,3.6226,4,3.5h19c1.933,0.2578,3.709-1.1001,3.9669-3.0331s-1.1001-3.709-3.0331-3.9669 c-0.3099-0.0413-0.6238-0.0413-0.9337,0h-19C35.1702,38.814,33.3887,40.3728,33.236,42.4366z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M35.236,49.4366 c0.1527,2.0638,1.9342,3.6226,4,3.5h15c1.933,0.2578,3.709-1.1001,3.9669-3.0331s-1.1001-3.709-3.0331-3.9669 c-0.3099-0.0413-0.6238-0.0413-0.9337,0h-15C37.1702,45.814,35.3887,47.3728,35.236,49.4366z"/>
+    <path fill="none" data-s="line" stroke-miterlimit="10" stroke-width="2" d="M14.136,36.2626 c-1.176,2.4511-1.8253,5.1215-1.906,7.839c0,8.56,4.625,15.5,15.125,15.5"/>
+  </g>
+</svg><path class="ar" d="M58 46 L58 14 M60.8 18.1 L58 14 L55.2 18.1"/></svg><div class="txt"><b><span lang="id">Naik</span><span lang="en">Up</span></b><span><span lang="id">Jempol ke atas.</span><span lang="en">Thumbs up.</span></span><span class="mean"><span lang="id">Kita naik. <b>Bukan "bagus".</b></span><span lang="en">We go up. <b>Not "great".</b></span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Down"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="4" width="56" height="56" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <polygon data-f="skin" stroke="none" points="37.333,57.2071 35.666,52.6241 31.75,43.0401 31.687,41.3041 40.812,41.3041 41.666,40.7071 42.5,40.0401 55.666,39.5401 58.25,38.0401 58.083,34.6241 56.916,32.4571 59.416,31.2901 60.333,28.5401 58.416,25.8741 56.833,25.2071 58.416,22.2071 57.583,19.8741 56.25,18.2071 52.666,18.1241 53.416,16.5401 52.666,12.7071 50.271,11.1371 36.229,11.3451 26.604,11.3041 13.666,18.3741 11.667,29.6481 19,42.7071 34.166,60.0401 37.088,60.6851"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.236,40.3161 c-3.2007-3.5759-4.9796-8.2009-5-13c0-8.319,5.679-15,14-15h9"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.236,40.3161l15,19 c2.21,2.8,5.811,1.084,5-1l-7-18h4.389"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M41.448,40.3161h13 c0.3099,0.0413,0.6238,0.0413,0.9337,0c1.933-0.2578,3.291-2.0339,3.0331-3.9669s-2.0339-3.291-3.9669-3.0331h-13 c-2.0658-0.1226-3.8473,1.4362-4,3.5C37.6007,38.8799,39.3822,40.4387,41.448,40.3161z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M42.305,18.9801h7 c0.3099,0.0413,0.6238,0.0413,0.9337,0c1.933-0.2578,3.291-2.0339,3.0331-3.9669s-2.0339-3.291-3.9669-3.0331h-7 c-2.0658-0.1226-3.8473,1.4362-4,3.5C38.4577,17.5439,40.2392,19.1027,42.305,18.9801z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M37.236,32.9801h19 c0.3099,0.0413,0.6238,0.0413,0.9337,0c1.933-0.2578,3.291-2.0339,3.0331-3.9669s-2.0339-3.291-3.9669-3.0331h-19 c-2.0658-0.1226-3.8473,1.4362-4,3.5C33.3887,31.5439,35.1702,33.1027,37.236,32.9801z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M39.236,25.9801h15 c0.3099,0.0413,0.6238,0.0413,0.9337,0c1.933-0.2578,3.291-2.0339,3.0331-3.9669s-2.0339-3.291-3.9669-3.0331h-15 c-2.0658-0.1226-3.8473,1.4362-4,3.5C35.3887,24.5439,37.1702,26.1027,39.236,25.9801z"/>
+    <path fill="none" data-s="line" stroke-miterlimit="10" stroke-width="2" d="M27.355,12.315c-10.5,0-15.125,6.94-15.125,15.5 c0.0807,2.7175,0.73,5.3879,1.906,7.839"/>
+  </g>
+</svg><path class="ar" d="M58 18 L58 50 M55.2 45.9 L58 50 L60.8 45.9"/></svg><div class="txt"><b><span lang="id">Turun</span><span lang="en">Down</span></b><span><span lang="id">Jempol ke bawah.</span><span lang="en">Thumbs down.</span></span><span class="mean"><span lang="id">Kita turun.</span><span lang="en">We go down.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Stop"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="0" width="64" height="64" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M30.6145,13.7375c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792 c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336L23.358,32.641l0.0217,4.3248l0.1759-12.9988 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 l-0.1759,12.9988l0.0526,10.0853c0.4248,8.3102,7.7518,13.6293,16.06,13.2046c4.7918-0.2654,9.32-2.2781,12.7278-5.6572 c2.9178-3.0904,10.0855-11.5349,10.0855-11.5349c1.4629-2.1582,0.3282-5.4939-0.8007-4.6726l-9.8756,4.6509l-0.0389-5.3996 l0.0389,5.3996l-0.0389-5.3996l0.0395-21.8505c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792 c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336l-0.0947,6.9994l-0.1861,10.6365l0.3671-22.1928 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075c-1.9293-0.284-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 l-0.2064,24.016"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M30.6145,13.7375 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 L23.358,32.641l0.0048,0.9513l0.1928-9.6253c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792 c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336l-0.1759,12.9988l0.0526,10.0853c0.4248,8.3102,7.7518,13.6293,16.06,13.2046 c4.7918-0.2654,9.32-2.2781,12.7278-5.6572c2.9178-3.0904,10.0855-11.5349,10.0855-11.5349 c1.4629-2.1582,0.3282-5.4939-0.8007-4.6726l-9.8756,4.6509l-0.0389-5.3996l0.0389,5.3996l-0.0389-5.3996l0.0395-21.8505 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 l-0.0947,6.9994l-0.1861,10.6365l0.3671-22.1928c0.284-1.9293-1.0499-3.7236-2.9792-4.0075 c-1.9293-0.284-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336l-0.1758,20.4538"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Stop</span><span lang="en">Stop</span></b><span><span lang="id">Telapak tegak menghadap teman.</span><span lang="en">Flat palm facing your buddy.</span></span><span class="mean"><span lang="id">Berhenti, tahan posisi.</span><span lang="en">Stop, hold position.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Slow down"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="4" y="0" width="56" height="56" viewBox="0 0 72 72" >
+  <g/>
+  <g>
+    <path data-f="skin" d="M31.4506,51.05c-.3877,.8208-2.4331,.9526-2.4416,.9534-1.93,.1781-3.6684-2.09-5.0185-3.4741-5.5152-5.6527-11.159-10.235-12.8518-10.7454-2.0834-.6282-2.1482-.8672-2.1482-.8672V20.529s.7155-.4867,5,0c4.6991,.5338,7.9991,1.2681,12,2,1.9587,.3584,3.7418,.6846,6,1,4.3097,.5904,8.6507,.9243,13,1,8.0014,.2083,13,0,13,0h3s2.2218,1.8593,2,3c-.3157,1.6233-3,3-3,3,0,0,.4877-.2291,1.0286,1.062,.2712,.6525,.3447,1.3703,.2113,2.0642-.2713,.807-.2676,1.0208-1.0734,1.5138-1.0777,.6592-3.3578-.2478-3.3578-.2478,.0939,.5564,.1218,1.1219,.0832,1.6848-.1072,.7313-.3544,1.4351-.728,2.0729-.3907,.866-2.015,.84-2.1639,.85-1.0771-.0281-2.1215-.3762-3-1-.648-.3694-1.3157-.7032-2-1,0,0,1.1459,1.309,.9005,2.3464-.2276,.9616-.8433,2.16-1.7615,2.244-.4057,.0372-3.3531-.6431-3.3531-.6431l-3.8493-1.475-3.8212-1.4642-2.3822-.9128-1.3663-.3229-6.2,2.9319,3.2847,5.0488,1.7795,3.6759s-.5916,1.7114-.771,2.0921Z"/>
+  </g>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.9905,36.9164s2.9,.2151,6.2787,3.6229c3.09,2.9178,11.2329,10.2266,11.2329,10.2266,1.0579,.7171,3.132,2.0775,4.7284,.7754,1.1982-.9492,1.5253-2.6302,.7706-3.9595l-5.1754-7.6332,5.1648-2.0322-5.1648,2.0322,5.1648-2.0322,12-6.3874,11-2h5.0289s3.1789,0,3.1789-2.5619c0-2.477-2.3028-2.766-3.3028-2.766s-12.6528-.0372-12.9632,0l-13.9954-.867-23.9464-3.4177c0,3-.4247,8.6919,0,17z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M33.5917,37.19l11.6754,4.474s3.7287,1.191,4.5138-.8808c.5025-1.2219-.0807-2.6199-1.3026-3.1224-.0738-.0303-.149-.057-.2254-.0798l-8.9582-3.2106,12.3853,4.349s3.7981,1.5138,4.7064-1.0734c.9989-2.8454-2.347-3.5526-2.347-3.5526l-10.305-2.428,14.2249,3.3516s2.3205,.6416,2.9424-1.4994c.61-2.101-1.3126-2.8085-2.2142-3.0519-1.3654-.3686-3.697-.9367-3.697-.9367"/>
+  </g>
+</svg><path class="ar" d="M18 50 L18 62 M15.2 57.9 L18 62 L20.8 57.9"/><path class="ar" d="M46 50 L46 62 M43.2 57.9 L46 62 L48.8 57.9"/></svg><div class="txt"><b><span lang="id">Pelan-pelan</span><span lang="en">Slow down</span></b><span><span lang="id">Telapak menghadap bawah, ditekan pelan.</span><span lang="en">Palm down, pressing slowly.</span></span><span class="mean"><span lang="id">Kurangi kecepatan.</span><span lang="en">Slow down.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Ear problem"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="12" width="36" height="36" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M26.3028,55.2881c-11.975,0-18.3906-7.1612-18.3906-16.2494s5.9358-19.2913,31.1527-16.6171"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path data-f="skin" stroke="none" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path data-f="skin" stroke="none" d="M28.9418,22.9544c7.6195-5.8672,10.6867-6.7449,12.0296-5.3546c1.3429,1.3904-0.7837,5.6942-2.1741,7.0371"/>
+    <path data-f="skin" stroke="none" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" data-f="skin" stroke="none"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" data-f="skin" stroke="none"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="33.2028,34.5778 35.1704,27.5153 60.9528,27.5153 60.9528,34.4677"/>
+    <rect x="21.7093" y="38.9254" width="20.9214" height="12.2262" transform="matrix(-1.836970e-16 1 -1 -1.836970e-16 77.2085 12.8684)" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="35.0621,27.4677 36.0569,24.8121 39.2427,25.3211 36.313,27.4853"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M24.3679,55.4945c-9.0883,0-16.4558-7.3675-16.4558-16.4558s7.3675-16.4558,16.4558-16.4558"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36.0224,17.5139c1.3904-1.3429,3.6061-1.3044,4.949,0.086c1.3429,1.3904,1.3044,3.6061-0.086,4.949"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+</svg><svg class="om" x="28" y="12" width="36" height="36" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M25.1071,19.7483C29.7321,2.2067,61,7,49.7113,35.665c-14.5919,35.7917-32.7917,24.6771-29.7292,13"/>
+  </g>
+  <g>
+    <path data-f="warm" stroke="none" d="M45.6875,35.6144C49.3512,13.7369,31.125,18.375,29.6819,23.9375 C33.6562,8.0625,53.7734,14.3451,45.6875,35.6144z"/>
+    <path data-f="warm" stroke="none" d="M34.1629,27.6337c4.4385,7,8.3371,13.9079,2.3371,16.6163c-1.3969,0.5735-2.8765,0.4132-4.3824,1.1735 c-1.5343,0.7223-1.8192,1.3265-3.6385,3.2848c-2.5625,2.0625-5.7708-1.5465-3.9583-3.6875 c3.0729-3.3958,6.4479-3.9271,4.6667-7.2083c-1.2187-2.2047,0.4957-5.0277,4.402-3.9027"/>
+  </g>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M26.125,19.625C30.75,2.0833,61,7.875,49.6875,35.9583c-14.5919,35.7917-31.875,25-28.8125,13.3229"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M35.1031,28C39.5417,35,42.5,41.5417,36.5,44.25c-1.3969,0.5735-2.8765,0.4132-4.3824,1.1735 c-1.5343,0.7223-1.8192,1.3265-3.6385,3.2848c-2.5625,2.0625-5.7708-1.5465-3.9583-3.6875 c3.0729-3.3958,6.4479-3.9271,4.6667-7.2083c-1.2187-2.2047-0.4062-5.2812,3.5-4.1562"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M29.6819,23.9375c3.9744-15.875,24.8326-10.2582,15.2399,11.1183"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Telinga sakit</span><span lang="en">Ear problem</span></b><span><span lang="id">Sinyal ada masalah, lalu tunjuk telinga.</span><span lang="en">Something's-wrong signal, then point at your ear.</span></span><span class="mean"><span lang="id">Belum bisa equalize.</span><span lang="en">Can't equalize yet.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Asking about air"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="14" width="36" height="36" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M26.3028,55.2881c-11.975,0-18.3906-7.1612-18.3906-16.2494s5.9358-19.2913,31.1527-16.6171"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path data-f="skin" stroke="none" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path data-f="skin" stroke="none" d="M28.9418,22.9544c7.6195-5.8672,10.6867-6.7449,12.0296-5.3546c1.3429,1.3904-0.7837,5.6942-2.1741,7.0371"/>
+    <path data-f="skin" stroke="none" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" data-f="skin" stroke="none"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" data-f="skin" stroke="none"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="33.2028,34.5778 35.1704,27.5153 60.9528,27.5153 60.9528,34.4677"/>
+    <rect x="21.7093" y="38.9254" width="20.9214" height="12.2262" transform="matrix(-1.836970e-16 1 -1 -1.836970e-16 77.2085 12.8684)" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="35.0621,27.4677 36.0569,24.8121 39.2427,25.3211 36.313,27.4853"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M24.3679,55.4945c-9.0883,0-16.4558-7.3675-16.4558-16.4558s7.3675-16.4558,16.4558-16.4558"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36.0224,17.5139c1.3904-1.3429,3.6061-1.3044,4.949,0.086c1.3429,1.3904,1.3044,3.6061-0.086,4.949"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+</svg><svg x="30" y="12" width="36" height="36" viewBox="0 0 64 64"><path class="hose" d="M32 50 Q32 62 60 62"/><circle class="sk" cx="32" cy="28" r="22" style="fill:var(--panel)"/><path class="ok-arc" d="M16 38 A18 18 0 0 1 32 10"/><path class="warn-arc" d="M32 10 A18 18 0 0 1 48 38"/><path class="needle" d="M32 28 L22 16"/><circle class="dot" cx="32" cy="28" r="3"/></svg></svg><div class="txt"><b><span lang="id">Tanya sisa udara</span><span lang="en">Asking about air</span></b><span><span lang="id">Instruktur menunjuk SPG (Submersible Pressure Gauge, pengukur sisa udara) atau mengetuk telapak tangan dengan dua jari.</span><span lang="en">The instructor points at the SPG (Submersible Pressure Gauge, the air gauge) or taps two fingers on an open palm.</span></span><span class="mean"><span lang="id">Berapa sisa udaramu?</span><span lang="en">How much air do you have?</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Answer: show your SPG"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg x="16" y="2" width="32" height="32" viewBox="0 0 64 64"><path class="hose" d="M32 50 Q32 62 60 62"/><circle class="sk" cx="32" cy="28" r="22" style="fill:var(--panel)"/><path class="ok-arc" d="M16 38 A18 18 0 0 1 32 10"/><path class="warn-arc" d="M32 10 A18 18 0 0 1 48 38"/><path class="needle" d="M32 28 L22 16"/><circle class="dot" cx="32" cy="28" r="3"/></svg><svg class="om" x="8" y="24" width="48" height="48" viewBox="0 0 72 72" >
+  <g/>
+  <g>
+    <path data-f="skin" d="M40.5494,20.95c.3877-.8208,2.4331-.9526,2.4416-.9534,1.93-.1781,3.6684,2.09,5.0185,3.4741,5.5152,5.6527,11.159,10.235,12.8518,10.7454,2.0834,.6282,2.1482,.8672,2.1482,.8672v16.3877s-.7155,.4867-5,0c-4.6991-.5338-7.9991-1.2681-12-2-1.9587-.3584-3.7418-.6846-6-1-4.3097-.5904-8.6507-.9243-13-1-8.0014-.2083-13,0-13,0h-3s-2.2218-1.8593-2-3c.3157-1.6233,3-3,3-3,0,0-.4877,.2291-1.0286-1.062-.2712-.6525-.3447-1.3703-.2113-2.0642,.2713-.807,.2676-1.0208,1.0734-1.5138,1.0777-.6592,3.3578,.2478,3.3578,.2478-.0939-.5564-.1218-1.1219-.0832-1.6848,.1072-.7313,.3544-1.4351,.728-2.0729,.3907-.866,2.015-.84,2.1639-.85,1.0771,.0281,2.1215,.3762,3,1,.648,.3694,1.3157,.7032,2,1,0,0-1.1459-1.309-.9-2.3464,.2276-.9616,.8433-2.16,1.7615-2.244,.4057-.0372,3.3531,.6431,3.3531,.6431l3.8493,1.475,3.8212,1.4643,2.3822,.9128,1.3663,.3229,6.2-2.9319-3.2849-5.0489-1.7795-3.6759s.5913-1.7114,.7707-2.0921Z"/>
+  </g>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M63.01,35.0836s-2.9-.2151-6.2787-3.6229c-3.09-2.9178-11.2329-10.2266-11.2329-10.2266-1.0579-.7171-3.132-2.0775-4.7284-.7754-1.1982,.9492-1.5253,2.6302-.7706,3.9595l5.1754,7.6332-5.1648,2.0322,5.1648-2.0322-5.1648,2.0322-12,6.3874-11,2h-5.0294s-3.1789,0-3.1789,2.5619c0,2.477,2.3028,2.766,3.3028,2.766s12.6528,.0372,12.9632,0l13.9954,.867,23.9469,3.4177c0-3,.4247-8.6919,0-17z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M38.4083,34.81l-11.6754-4.474s-3.7287-1.191-4.5138,.8808c-.5025,1.2219,.0807,2.6199,1.3026,3.1224,.0738,.0303,.149,.057,.2254,.0798l8.9582,3.2106-12.3853-4.349s-3.7981-1.5138-4.7064,1.0734c-.9989,2.8454,2.347,3.5526,2.347,3.5526l10.305,2.428-14.2249-3.3516s-2.32-.6416-2.9424,1.4994c-.61,2.101,1.3126,2.8085,2.2142,3.0519,1.3654,.3686,3.697,.9367,3.697,.9367"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Jawab: tunjukkan SPG</span><span lang="en">Answer: show your SPG</span></b><span><span lang="id">Angkat SPG ke depan mask instruktur, atau tunjuk angkanya dengan jari.</span><span lang="en">Hold your SPG up to the instructor's mask, or show the number with your fingers.</span></span><span class="mean"><span lang="id">Ini sisa udara saya. Instruktur yang membaca.</span><span lang="en">This is my air. The instructor reads it.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Half tank"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="8" y="-6" width="48" height="48" viewBox="0 0 72 72" >
+  <g/>
+  <g>
+    <path data-f="skin" d="M31.4506,51.05c-.3877,.8208-2.4331,.9526-2.4416,.9534-1.93,.1781-3.6684-2.09-5.0185-3.4741-5.5152-5.6527-11.159-10.235-12.8518-10.7454-2.0834-.6282-2.1482-.8672-2.1482-.8672V20.529s.7155-.4867,5,0c4.6991,.5338,7.9991,1.2681,12,2,1.9587,.3584,3.7418,.6846,6,1,4.3097,.5904,8.6507,.9243,13,1,8.0014,.2083,13,0,13,0h3s2.2218,1.8593,2,3c-.3157,1.6233-3,3-3,3,0,0,.4877-.2291,1.0286,1.062,.2712,.6525,.3447,1.3703,.2113,2.0642-.2713,.807-.2676,1.0208-1.0734,1.5138-1.0777,.6592-3.3578-.2478-3.3578-.2478,.0939,.5564,.1218,1.1219,.0832,1.6848-.1072,.7313-.3544,1.4351-.728,2.0729-.3907,.866-2.015,.84-2.1639,.85-1.0771-.0281-2.1215-.3762-3-1-.648-.3694-1.3157-.7032-2-1,0,0,1.1459,1.309,.9005,2.3464-.2276,.9616-.8433,2.16-1.7615,2.244-.4057,.0372-3.3531-.6431-3.3531-.6431l-3.8493-1.475-3.8212-1.4642-2.3822-.9128-1.3663-.3229-6.2,2.9319,3.2847,5.0488,1.7795,3.6759s-.5916,1.7114-.771,2.0921Z"/>
+  </g>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.9905,36.9164s2.9,.2151,6.2787,3.6229c3.09,2.9178,11.2329,10.2266,11.2329,10.2266,1.0579,.7171,3.132,2.0775,4.7284,.7754,1.1982-.9492,1.5253-2.6302,.7706-3.9595l-5.1754-7.6332,5.1648-2.0322-5.1648,2.0322,5.1648-2.0322,12-6.3874,11-2h5.0289s3.1789,0,3.1789-2.5619c0-2.477-2.3028-2.766-3.3028-2.766s-12.6528-.0372-12.9632,0l-13.9954-.867-23.9464-3.4177c0,3-.4247,8.6919,0,17z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M33.5917,37.19l11.6754,4.474s3.7287,1.191,4.5138-.8808c.5025-1.2219-.0807-2.6199-1.3026-3.1224-.0738-.0303-.149-.057-.2254-.0798l-8.9582-3.2106,12.3853,4.349s3.7981,1.5138,4.7064-1.0734c.9989-2.8454-2.347-3.5526-2.347-3.5526l-10.305-2.428,14.2249,3.3516s2.3205,.6416,2.9424-1.4994c.61-2.101-1.3126-2.8085-2.2142-3.0519-1.3654-.3686-3.697-.9367-3.697-.9367"/>
+  </g>
+</svg><svg class="om" x="14" y="24" width="40" height="40" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M30.6145,13.7375c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792 c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336L23.358,32.641l0.0217,4.3248l0.1759-12.9988 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 l-0.1759,12.9988l0.0526,10.0853c0.4248,8.3102,7.7518,13.6293,16.06,13.2046c4.7918-0.2654,9.32-2.2781,12.7278-5.6572 c2.9178-3.0904,10.0855-11.5349,10.0855-11.5349c1.4629-2.1582,0.3282-5.4939-0.8007-4.6726l-9.8756,4.6509l-0.0389-5.3996 l0.0389,5.3996l-0.0389-5.3996l0.0395-21.8505c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792 c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336l-0.0947,6.9994l-0.1861,10.6365l0.3671-22.1928 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075c-1.9293-0.284-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 l-0.2064,24.016"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M30.6145,13.7375 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 L23.358,32.641l0.0048,0.9513l0.1928-9.6253c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792 c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336l-0.1759,12.9988l0.0526,10.0853c0.4248,8.3102,7.7518,13.6293,16.06,13.2046 c4.7918-0.2654,9.32-2.2781,12.7278-5.6572c2.9178-3.0904,10.0855-11.5349,10.0855-11.5349 c1.4629-2.1582,0.3282-5.4939-0.8007-4.6726l-9.8756,4.6509l-0.0389-5.3996l0.0389,5.3996l-0.0389-5.3996l0.0395-21.8505 c0.284-1.9293-1.0499-3.7236-2.9792-4.0075s-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336 l-0.0947,6.9994l-0.1861,10.6365l0.3671-22.1928c0.284-1.9293-1.0499-3.7236-2.9792-4.0075 c-1.9293-0.284-3.7236,1.0498-4.0075,2.9792c-0.0455,0.3093-0.0498,0.6232-0.0126,0.9336l-0.1758,20.4538"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Setengah tangki</span><span lang="en">Half tank</span></b><span><span lang="id">Bentuk huruf T: satu tangan datar di atas ujung jari tangan lain.</span><span lang="en">Make a T: one flat hand across the fingertips of the other.</span></span><span class="mean"><span lang="id">Udara tinggal separuh.</span><span lang="en">Half my air is left.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Low on air"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="0" width="64" height="64" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M21.2413,36.1672c-2.0638-0.1527-3.6226-1.9342-3.5-4v-7c-0.2578-1.933,1.1001-3.709,3.0331-3.9669 c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337v7C24.864,34.233,23.3051,36.0145,21.2413,36.1672z"/>
+    <path data-f="skin" stroke="none" d="M41.7566,38.9362c-2.0638-0.1527-3.6226-1.9342-3.5-4v-15c-0.2578-1.933,1.1001-3.709,3.0331-3.9669 c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337v15 C45.3792,37.002,43.8204,38.7835,41.7566,38.9362z"/>
+    <path data-f="skin" stroke="none" d="M35.2055,38.9362c-2.0638-0.1527-3.6226-1.9342-3.5-4v-15c-0.2578-1.933,1.1001-3.709,3.0331-3.9669 c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337v15 C38.8281,37.002,37.2693,38.7835,35.2055,38.9362z"/>
+    <path data-f="skin" stroke="none" d="M27.5528,40.1672c-2.0638-0.1527-3.6226-1.9342-3.5-4v-15c-0.2578-1.933,1.1001-3.709,3.0331-3.9669 c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337v15 C31.1754,38.233,29.6166,40.0145,27.5528,40.1672z"/>
+    <path data-f="skin" stroke="none" d="M20.0368,41.1694c-2.0638-0.1527-3.6226-1.9342-3.5-4v-15c-0.2578-1.933,1.1001-3.709,3.0331-3.9669 c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337v15 C23.6594,39.2352,22.1006,41.0167,20.0368,41.1694z"/>
+    <path data-f="skin" stroke="none" d="M31.9818,16.3328c-0.2578-1.933,2.7585-0.1838,6.218,0.4567c2.3329,0.4319,4.5808-3.02,4.8386-1.087 c-0.2372,0.8694,3.7325-2.5368,3.1508,7.8034"/>
+    <line x1="44.2119" x2="44.1776" y1="20.053" y2="20.6948" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M15.7504,36.1672c1.1419,8.8555,10.7801,19.5839,19.4548,19.4524c9.667,0,19.3573-8.7184,19.3573-19.0617 l0,0l-0.9282-10.5345c0-5.1523-14.0999-4.1388-16.301-4.0927L16,29.4275"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M43.7413,34.9892v-2.333 c0-1.1-1.789-2.2-3.976-2.441l-1.049-0.117c-2.187-0.242-3.976-1.851-3.976-3.774s1.8-3.334,4-3.334h10 c2.2011-0.0448,4.0567,1.6316,4.235,3.826l0.657,11.213"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M37.9633,38.0552 c1.6302-1.4796,3.6236-2.5003,5.777-2.958"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M16.7761,39.479 c1.1988,9.0291,8.9653,15.7322,18.0727,15.5981c10.1492,0,18.7855-7.1738,18.7855-17.7199"/>
+    <line x1="16.7761" x2="16.7761" y1="39.479" y2="35.9583" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.3076,32.9647 c-2.0638-0.1527-3.6226-1.9342-3.5-4v-7c-0.2578-1.933,1.1001-3.709,3.0331-3.9669c1.933-0.2578,3.709,1.1001,3.9669,3.0331 c0.0413,0.3099,0.0413,0.6239,0,0.9337v7C23.9302,31.0305,22.3714,32.812,20.3076,32.9647z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28.7444,31.8273 c-3.322,1.2271-4.997-1.9342-4.8744-4v-7c-0.2578-1.933,1.1001-3.709,3.0331-3.9669c1.933-0.2578,3.709,1.1001,3.9669,3.0331 c0.0413,0.3099,0.0413,0.6239,0,0.9337"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M30.9324,24.4656V19.148 c-0.2578-1.933,1.1001-3.709,3.0331-3.9669c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M37.9948,19.148 c-0.2578-1.933,1.1001-3.709,3.0331-3.9669c1.933-0.2578,3.709,1.1001,3.9669,3.0331c0.0413,0.3099,0.0413,0.6239,0,0.9337"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Udara menipis</span><span lang="en">Low on air</span></b><span><span lang="id">Kepalan tangan di dada.</span><span lang="en">Fist on your chest.</span></span><span class="mean"><span lang="id">Udara tinggal sedikit.</span><span lang="en">My air is getting low.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Out of air"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="4" y="6" width="56" height="56" viewBox="0 0 72 72" >
+  <g/>
+  <g>
+    <path data-f="skin" d="M55.8548,42.6458c1.9293-.284,3.7235,1.0497,4.0075,2.979,.284,1.9293-1.0497,3.7235-2.979,4.0075-.3092,.0455-.623,.0498-.9333,.0127l-18.9983,.2571-4.3253-.0221,12.9989-.1759c1.9293-.2841,3.7236,1.0496,4.0077,2.9789s-1.0496,3.7236-2.9789,4.0077c-.3094,.0456-.6235,.0498-.9341,.0126l-12.9988,.176-10.0853-.0526c-8.31-.4248-13.6293-7.7519-13.2046-16.06,.2654-4.7918,2.2781-9.32,5.6572-12.7278,3.09-2.9178,14.128-12.2869,14.128-12.2869,1.271-.8724,2.9761-.751,4.1107,.2926,1.2945,1.2114,1.4189,3.2224,.2835,4.5841l-6.9657,8.0012,5.4,.0389-5.4-.0389,5.4,.0389,21.85-.04c1.9293-.2839,3.7235,1.05,4.0074,2.9794s-1.05,3.7235-2.9794,4.0074c-.3092,.0455-.623,.0497-.9333,.0126l-6.9994,.0946-10.6364,.1871,22.1928-.367c1.9293-.2841,3.7236,1.0496,4.0077,2.9789s-1.0496,3.7236-2.9789,4.0077c-.3094,.0456-.6235,.0498-.9341,.0126l-24.016,.2063"/>
+  </g>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M55.8548,42.6962c1.9293-.2841,3.7236,1.0496,4.0077,2.9789s-1.0496,3.7236-2.9789,4.0077c-.3094,.0456-.6235,.0498-.9341,.0126l-18.9983,.2571-.9512-.0048,9.6253-.1928c1.9293-.2841,3.7236,1.0496,4.0077,2.9789s-1.0496,3.7236-2.9789,4.0077c-.3094,.0456-.6235,.0498-.9341,.0126l-12.9987,.176-10.0853-.0526c-8.31-.4248-13.6293-7.7519-13.2046-16.06,.2654-4.7917,2.278-9.3199,5.6571-12.7277,3.09-2.9178,13.8165-12.2811,13.8165-12.2811,1.4091-1.0107,3.3356-.8867,4.6036,.2962,1.1904,1.177,1.3134,3.0579,.2865,4.38l-7.15,8.1952,5.4,.0389-5.4-.0389,5.4,.0389,21.85-.04c1.9293-.2841,3.7236,1.0496,4.0077,2.9789s-1.0496,3.7236-2.9789,4.0077c-.3094,.0456-.6235,.0498-.9341,.0126l-6.9998,.0955-10.6361,.186,22.1928-.3671c1.9293-.2841,3.7236,1.0496,4.0077,2.9789s-1.0496,3.7236-2.9789,4.0077c-.3094,.0456-.6235,.0498-.9341,.0126l-20.4538,.1758"/>
+  </g>
+</svg><path class="ar" d="M10 56 L54 56 M49.9 58.8 L54 56 L49.9 53.2"/></svg><div class="txt"><b><span lang="id">Kehabisan udara</span><span lang="en">Out of air</span></b><span><span lang="id">Tangan memotong leher.</span><span lang="en">Flat hand slicing across your throat.</span></span><span class="mean"><span lang="id">Darurat, saya butuh udara.</span><span lang="en">Emergency, I need air.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Share air"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="12" width="36" height="36" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M26.3028,55.2881c-11.975,0-18.3906-7.1612-18.3906-16.2494s5.9358-19.2913,31.1527-16.6171"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path data-f="skin" stroke="none" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path data-f="skin" stroke="none" d="M28.9418,22.9544c7.6195-5.8672,10.6867-6.7449,12.0296-5.3546c1.3429,1.3904-0.7837,5.6942-2.1741,7.0371"/>
+    <path data-f="skin" stroke="none" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" data-f="skin" stroke="none"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" data-f="skin" stroke="none"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="33.2028,34.5778 35.1704,27.5153 60.9528,27.5153 60.9528,34.4677"/>
+    <rect x="21.7093" y="38.9254" width="20.9214" height="12.2262" transform="matrix(-1.836970e-16 1 -1 -1.836970e-16 77.2085 12.8684)" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="35.0621,27.4677 36.0569,24.8121 39.2427,25.3211 36.313,27.4853"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M24.3679,55.4945c-9.0883,0-16.4558-7.3675-16.4558-16.4558s7.3675-16.4558,16.4558-16.4558"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36.0224,17.5139c1.3904-1.3429,3.6061-1.3044,4.949,0.086c1.3429,1.3904,1.3044,3.6061-0.086,4.949"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+</svg><svg class="om" x="30" y="14" width="34" height="34" viewBox="0 0 72 72" >
+  <g>
+    <path data-f="red" stroke-width="1.226" d="m64.05 34.59c-4.56-2.963-9.963-9.286-15.69-14.31-1.328-1.169-2.925-2.567-5.85-1.169l-3.851 2.05c-0.8882 0.5138-1.191 0.6898-2.663 0.6898s-1.775-0.176-2.663-0.6898l-3.851-2.05c-2.925-1.399-4.522 0-5.85 1.169-5.722 5.02-11.13 11.34-15.69 14.31l15.02 14.36c2.529 2.452 5.827 4.522 13.03 4.522s10.5-2.069 13.03-4.522z"/>
+    <path data-f="white" stroke-width="1.226" d="m36 39.06c-7.667 0-9.791-4.905-13.87-4.292 6.763-5.096 10.48-0.6131 13.87-0.6131s7.108-4.483 13.87 0.6131c-4.081-0.6131-6.204 4.292-13.87 4.292z"/>
+    <path data-f="white" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.452" d="m36 39.06c-7.667 0-9.791-4.905-13.87-4.292 6.763-5.096 10.48-0.6131 13.87-0.6131s7.108-4.483 13.87 0.6131c-4.081-0.6131-6.204 4.292-13.87 4.292z"/>
+  </g>
+  <g/>
+  <g/>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m8.167 34.6c4.981 1.66 6.255 1.889 14.07 0.1774"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m63.83 34.6c-4.981 1.66-6.255 1.889-14.07 0.1774"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m8.167 34.6c4.981 1.66 6.255 1.889 14.07 0.1774"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m8.167 34.6 14.91 14.25c2.51 2.434 5.782 4.487 12.93 4.487s10.42-2.053 12.93-4.487l14.91-14.25"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m8.167 34.6c4.525-2.941 9.886-9.214 15.56-14.2 1.318-1.16 2.902-2.548 5.805-1.16l3.821 2.034c0.8813 0.5098 1.182 0.6844 2.643 0.6844s1.761-0.1746 2.643-0.6844l3.821-2.034c2.902-1.388 4.487 0 5.805 1.16 5.678 4.981 11.04 11.25 15.56 14.2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m63.83 34.6c-4.981 1.66-6.255 1.889-14.07 0.1774"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.434" d="m36 39.03c-7.608 0-9.715-4.867-13.76-4.259 6.711-5.057 10.4-0.6084 13.76-0.6084s7.053-4.449 13.76 0.6084c-4.049-0.6084-6.156 4.259-13.76 4.259z"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Bagi udara</span><span lang="en">Share air</span></b><span><span lang="id">Tangan menunjuk mulut / regulator.</span><span lang="en">Hand pointing at your mouth or regulator.</span></span><span class="mean"><span lang="id">Minta alternate regulator.</span><span lang="en">Asking for the alternate regulator.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Look"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="14" y="-4" width="36" height="36" viewBox="0 0 72 72" >
+  <g>
+    <ellipse cx="19.5477" cy="35.9583" rx="14.4692" ry="24.6554" data-f="white"/>
+    <ellipse cx="52.4523" cy="35.9583" rx="14.4692" ry="24.6554" data-f="white"/>
+    <ellipse cx="52.4523" cy="35.9583" rx="14.4692" ry="24.6554" data-f="white"/>
+    <circle cx="46.0104" cy="37.8173" r="8.0273" data-f="warm"/>
+    <ellipse cx="19.5477" cy="35.9583" rx="14.4692" ry="24.6554" data-f="white"/>
+    <circle cx="13.1058" cy="37.8173" r="8.0273" data-f="warm"/>
+  </g>
+  <g/>
+  <g/>
+  <g/>
+  <g>
+    <ellipse cx="19.5477" cy="35.9583" rx="14.4692" ry="24.6554" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <ellipse cx="52.4523" cy="35.9583" rx="14.4692" ry="24.6554" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <circle cx="13.1058" cy="37.8173" r="3.6229"/>
+    <circle cx="46.0104" cy="37.8173" r="3.6229"/>
+    <circle cx="13.1058" cy="37.8173" r="3.6229" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <circle cx="13.1058" cy="37.8173" r="8.0273" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <circle cx="46.0104" cy="37.8173" r="3.6229" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <circle cx="46.0104" cy="37.8173" r="8.0273" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+</svg><svg class="om" x="10" y="22" width="44" height="44" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" data-s="skin" stroke-width="2" d="m52.24 37.4 1.906-29.01-1.397-2.065-3.985 0.2361-1.837 4.735-2.375 17.38-1.906 2.125-2.656-2.312-2.5-21.12-2.155-1.694-2.137 0.07921-1.989 3.188 2.943 24.83h-2.557c-2.036-5.827-6.417-2.234-7.105 1.084-4.414-2.323-4.892-0.5945-6.62 2.234l-0.2205 8.076c0.2641 2.848 0.5205 4.681 0.873 6.947l1.697 5.274 6 6.917 8.333 2.666 7.583-0.916 6.917-4.594 3.48-5.344c1.194-6.675 1.056-12.23-0.292-18.71z"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m52.62 31.13 1.8-22.18c-0.3427-4.964-6.779-5.02-7.227-0.026l-2.42 17.36c-0.3 2.179-1.278 3.962-2.166 3.962s-1.845-1.785-2.126-3.967l-2.231-17.34c-0.8196-5.278-7.439-4.322-7.037 0.0011l2.527 21.03"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m53.63 50.08c0 9.872-8.02 16.88-17.89 16.88"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m43.74 47.29v-2.333c0-1.1-1.789-2.2-3.976-2.441l-1.049-0.117c-2.187-0.242-3.976-1.851-3.976-3.774s1.8-3.334 4-3.334h10c2.201-0.0448 4.057 1.632 4.235 3.826l0.657 11.21"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m37.96 50.36c1.63-1.48 3.624-2.5 5.777-2.958"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="m18.53 52.1c1.142 8.6 8.539 14.98 17.21 14.86 9.667 0 17.89-6.833 17.89-16.88"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m31.75 49.72c0 1.258-0.6709 2.42-1.76 3.048s-2.431 0.6288-3.52 0-1.76-1.791-1.76-3.048v-15.96c0-1.258 0.6709-2.42 1.76-3.048s2.431-0.6288 3.52 0c1.089 0.6288 1.76 1.791 1.76 3.049z" paint-order="normal"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m24.71 44.94c0 1.262-0.6709 2.427-1.76 3.058s-2.431 0.6308-3.52 0c-1.089-0.6308-1.76-1.796-1.76-3.058v-7.937c0-1.262 0.6709-2.427 1.76-3.058 1.089-0.6308 2.431-0.6308 3.52 0s1.76 1.796 1.76 3.058z" paint-order="normal"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Lihat</span><span lang="en">Look</span></b><span><span lang="id">Dua jari ke mata, lalu tunjuk arah.</span><span lang="en">Two fingers to your eyes, then point.</span></span><span class="mean"><span lang="id">Lihat ke sana.</span><span lang="en">Look over there.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Stay together"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><g transform="translate(0 44) scale(1 -1)"><svg class="om" x="6" y="-3" width="50" height="50" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M26.3028,55.2881c-11.975,0-18.3906-7.1612-18.3906-16.2494s5.9358-19.2913,31.1527-16.6171"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path data-f="skin" stroke="none" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path data-f="skin" stroke="none" d="M28.9418,22.9544c7.6195-5.8672,10.6867-6.7449,12.0296-5.3546c1.3429,1.3904-0.7837,5.6942-2.1741,7.0371"/>
+    <path data-f="skin" stroke="none" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" data-f="skin" stroke="none"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" data-f="skin" stroke="none"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="33.2028,34.5778 35.1704,27.5153 60.9528,27.5153 60.9528,34.4677"/>
+    <rect x="21.7093" y="38.9254" width="20.9214" height="12.2262" transform="matrix(-1.836970e-16 1 -1 -1.836970e-16 77.2085 12.8684)" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="35.0621,27.4677 36.0569,24.8121 39.2427,25.3211 36.313,27.4853"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M24.3679,55.4945c-9.0883,0-16.4558-7.3675-16.4558-16.4558s7.3675-16.4558,16.4558-16.4558"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36.0224,17.5139c1.3904-1.3429,3.6061-1.3044,4.949,0.086c1.3429,1.3904,1.3044,3.6061-0.086,4.949"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+</svg></g><svg class="om" x="6" y="18" width="50" height="50" viewBox="0 0 72 72" >
+  <g/>
+  <g/>
+  <g>
+    <path data-f="skin" stroke="none" d="M26.3028,55.2881c-11.975,0-18.3906-7.1612-18.3906-16.2494s5.9358-19.2913,31.1527-16.6171"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path data-f="skin" stroke="none" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path data-f="skin" stroke="none" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path data-f="skin" stroke="none" d="M28.9418,22.9544c7.6195-5.8672,10.6867-6.7449,12.0296-5.3546c1.3429,1.3904-0.7837,5.6942-2.1741,7.0371"/>
+    <path data-f="skin" stroke="none" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" data-f="skin" stroke="none"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" data-f="skin" stroke="none"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" data-f="skin" stroke="none"/>
+    <path data-f="skin" stroke="none" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="33.2028,34.5778 35.1704,27.5153 60.9528,27.5153 60.9528,34.4677"/>
+    <rect x="21.7093" y="38.9254" width="20.9214" height="12.2262" transform="matrix(-1.836970e-16 1 -1 -1.836970e-16 77.2085 12.8684)" data-f="skin" stroke="none"/>
+    <polygon data-f="skin" stroke="none" points="35.0621,27.4677 36.0569,24.8121 39.2427,25.3211 36.313,27.4853"/>
+  </g>
+  <g/>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M24.3679,55.4945c-9.0883,0-16.4558-7.3675-16.4558-16.4558s7.3675-16.4558,16.4558-16.4558"/>
+    <line x1="25.2415" x2="37.2415" y1="55.4945" y2="55.4945" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.5349,48.5022c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.7678,41.5052c1.9313,0.081,3.4313,1.7123,3.3502,3.6436c-0.081,1.9313-1.7123,3.4313-3.6436,3.3502"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M37.9016,41.5093c1.9268,0.155,3.3631,1.8426,3.2081,3.7694c-0.155,1.9268-1.8426,3.3631-3.7694,3.2081"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M38.2461,34.4677c1.929,0.1237,3.3925,1.7878,3.2688,3.7168s-1.7878,3.3925-3.7168,3.2688"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M36.0224,17.5139c1.3904-1.3429,3.6061-1.3044,4.949,0.086c1.3429,1.3904,1.3044,3.6061-0.086,4.949"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M60.6184,27.4677c1.933,0,3.5,1.567,3.5,3.5s-1.567,3.5-3.5,3.5"/>
+    <line x1="38.2831" x2="60.6184" y1="34.4677" y2="34.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="60.6184" x2="32.8278" y1="27.4677" y2="27.4677" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <line x1="38.6717" x2="40.8855" y1="24.5068" y2="22.5488" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M33.7028,19.2815c-2.1439,1.9526-5.1677,3.3734-9.5218,3.3013"/>
+    <line x1="36.0224" x2="33.6423" y1="17.5139" y2="19.3353" fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">Tetap bersama</span><span lang="en">Stay together</span></b><span><span lang="id">Dua telunjuk berdampingan.</span><span lang="en">Two index fingers side by side.</span></span><span class="mean"><span lang="id">Tetap dekat buddy.</span><span lang="en">Stay with your buddy.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="OK at the surface"><title>Ilustrasi: OpenMoji (openmoji.org), CC BY-SA 4.0, warna disesuaikan</title><svg class="om" x="0" y="0" width="64" height="64" viewBox="0 0 72 72" >
+  <g>
+    <path data-f="blue" d="M56.4921,60.9261l4-17-10.9375-4.375-.1543-.624c-2.4082,3.0312-2.7539,1.3447-4.334,2.3974-6.6572,8.6026-13.8242,6.1338-19.0742.05-1.8174-1.3633-1.6562.584-2.5039-1.4482h-.9961l-10,3,4,18"/>
+  </g>
+  <g>
+    <path data-f="skin" d="M24.9286,32.9583c0,9,4.9365,14,11,14,5.9365,0,11.0635-5,11.0635-14a12.1371,12.1371,0,0,0-1-5.0005c-3-2.9995-7-8-7-8-4,3-7,6-13,7.0005C25.9921,26.9583,24.9286,27.9578,24.9286,32.9583Z"/>
+    <path data-f="skin" d="M22.9882,39.9583c-1.0918-4.1-1.6553-8.4766-1.9961-10.25-.6426-3.3394,5-12.75,5-12.75h2c3,0,5-2,11-2a.8313.8313,0,0,0,.9414-.5483L28.9491,11.5423a25.4338,25.4338,0,0,0-3.957.416,11.464,11.464,0,0,0-4,2s-7,11-7,15v13"/>
+    <path data-f="skin" d="M48.9,38.9593c.9219-3.7,1.6182-7.6348,2.0918-10.001.667-3.3345-5-12-5-12a3.4914,3.4914,0,0,0-2-1c-3,0-4-2-6-3a53.8435,53.8435,0,0,0-8-1,.9794.9794,0,0,1-1-1s.041-1.0835,1.041-1.0835c2.58,0,7.2276.0835,10.959.0835a32.8785,32.8785,0,0,1,8,2,11.0667,11.0667,0,0,1,2,2s7,11,7,15v13"/>
+  </g>
+  <g>
+    <path data-f="warm" d="M45.493,27.45c-1.9017,0-4.6484-7.4922-6.239-6.916-3.9214,1.4205-10.8788,5.6591-13.2619,6.617-1.6562.6658-.3539,13.4249-.3539,13.4249-2.7372,0-5.08-5.5828-3.8667-12.4769,1.5823-8.9916,2.0123-11.0515,13.3523-12.44,12.5681-1.5393,15.4053,5.3756,15.4079,12.4768.0025,7-.54,12.44-4.54,12.44C47.0506,40.0237,47.4091,27.45,45.493,27.45Z"/>
+  </g>
+  <g>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M48.578,39.5384a2.9,2.9,0,0,1-2.5859,1.42"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M25.9921,40.9583A3.5531,3.5531,0,0,1,22.68,39.0208"/>
+    <path d="M41.8651,31.9583a2,2,0,1,1-2-2,2,2,0,0,1,2,2"/>
+    <path d="M33.8651,31.9583a2,2,0,1,1-2-2,2,2,0,0,1,2,2"/>
+    <path fill="none" data-s="line" stroke-linejoin="round" stroke-width="2" d="M24.9286,32.9583c0,9,4.9365,14,11,14,5.9365,0,11.0635-5,11.0635-14a12.1371,12.1371,0,0,0-1-5.0005c-3-2.9995-7-8-7-8-4,3-7,6-13,7.0005C25.9921,26.9583,24.9286,27.9578,24.9286,32.9583Z"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M38.9921,39.4583c-1,2-5,2-6,0"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M48.7743,39.4593c.9844-3.8408,1.7237-8.0274,2.2178-10.501.667-3.3345-5-12-5-12a3.4914,3.4914,0,0,0-2-1c-3,0-4-2-6-3a52.19,52.19,0,0,0-7.5547-.9932,1.3266,1.3266,0,0,1-1.4033-1.3242s-.042-1.4785,2.0791-1.4453a49.99,49.99,0,0,1,9.8789.7627c.98.1963,6.0244,1.0508,8,2a11.0667,11.0667,0,0,1,2,2s7,11,7,15V42.9261"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M39.9335,14.41a.8313.8313,0,0,1-.9414.5483c-6,0-8,2-11,2h-2s-5.6426,9.4106-5,12.75c.3125,1.625.8125,5.4375,1.7344,9.2188"/>
+    <path fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.9921,41.9583v-13c0-4,7-15,7-15a11.464,11.464,0,0,1,4-2,13.3688,13.3688,0,0,1,4.7363-.187"/>
+    <polyline fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="22.492 39.926 11.992 42.958 15.992 59.958"/>
+    <polyline fill="none" data-s="line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="48.578 39.538 59.992 43.958 55.992 59.958"/>
+  </g>
+</svg></svg><div class="txt"><b><span lang="id">OK di permukaan</span><span lang="en">OK at the surface</span></b><span><span lang="id">Tangan di atas kepala membentuk lingkaran.</span><span lang="en">Arm curved over your head to touch the top.</span></span><span class="mean"><span lang="id">Saya aman di permukaan.</span><span lang="en">I'm fine at the surface.</span></span></div></div></div><div class="alert alert-warn"><svg class="icon " aria-hidden="true"><use href="#i-warning"/></svg><div><span lang="id"><b>Jempol ke atas = naik.</b> Di darat artinya "bagus", di bawah air artinya mengakhiri dive. Untuk "bagus", pakai sinyal OK.</span><span lang="en"><b>Thumbs up = go up.</b> On land it means "great"; underwater it ends the dive. Use OK for "great".</span></div></div></section>
+<section class="panel" id="skill"><div class="panel-head"><span class="stage"><span lang="id">Tahap 3 · Pelajari di rumah</span><span lang="en">Stage 3 · Learn at home</span></span><h2 class="headline"><span lang="id">6. Skill dasar</span><span lang="en">6. Basic skills</span></h2><p class="muted"><span lang="id">Instruktur akan mengajarkan ini. Pahami dulu supaya lebih tenang.</span><span lang="en">The instructor will teach these. Knowing them first keeps you calm.</span></p></div><ul class="list"><li><span class="lead">1</span><div class="txt"><b><span lang="id">Bernapas</span><span lang="en">Breathing</span></b><span><span lang="id">Tarik pelan dan dalam, buang pelan dan panjang. Seperti meditasi.</span><span lang="en">Inhale slowly and deeply, exhale long and slow. Like meditation.</span></span></div></li><li><span class="lead">2</span><div class="txt"><b><span lang="id">Equalizing</span><span lang="en">Equalizing</span></b><span><span lang="id">Pencet hidung, tiup pelan. Atau menelan dan gerakkan rahang. Sakit? Naik sedikit, coba lagi.</span><span lang="en">Pinch your nose and blow gently, or swallow and move your jaw. Pain? Go up a little and try again.</span></span></div></li><li><span class="lead">3</span><div class="txt"><b><span lang="id">Membersihkan mask</span><span lang="en">Clearing your mask</span></b><span><span lang="id">Tekan bagian atas mask, tengadah sedikit, buang napas lewat hidung.</span><span lang="en">Press the top of the mask, tilt your head up slightly, exhale through your nose.</span></span></div></li><li><span class="lead">4</span><div class="txt"><b><span lang="id">Regulator lepas</span><span lang="en">Recovering the regulator</span></b><span><span lang="id">Tetap keluarkan gelembung kecil dari mulut. Sapu lengan kanan dari pinggul ke depan, ambil, tekan tombol purge, lalu napas.</span><span lang="en">Keep blowing small bubbles. Sweep your right arm from hip forward, grab it, press purge, then breathe.</span></span></div></li><li><span class="lead">5</span><div class="txt"><b><span lang="id">Mengapung (buoyancy)</span><span lang="en">Buoyancy</span></b><span><span lang="id">Instruktur mengatur BCD (Buoyancy Control Device, rompi pengatur apung). Kamu cukup pakai napas: tarik = naik sedikit, buang = turun sedikit.</span><span lang="en">The instructor handles the BCD (Buoyancy Control Device, the buoyancy vest). You use your breath: inhale = rise a little, exhale = sink a little.</span></span></div></li><li><span class="lead">6</span><div class="txt"><b><span lang="id">Naik dan safety stop</span><span lang="en">Ascent and safety stop</span></b><span><span lang="id">Naik pelan bersama instruktur, tidak lebih cepat dari gelembung kecil. Berhenti 3 menit di kedalaman sekitar 5 m, napas normal, lalu naik pelan ke permukaan. Instruktur biasanya memberi tanda dengan telapak datar dan 3 jari.</span><span lang="en">Ascend slowly with the instructor, no faster than small bubbles. Stop for 3 minutes at about 5 m, breathe normally, then rise slowly to the surface. Instructors often signal it with a flat palm over 3 fingers.</span></span></div></li><li><span class="lead">7</span><div class="txt"><b><span lang="id">Mengibas fin (finning)</span><span lang="en">Finning</span></b><span><span lang="id">Fin dikibas, bukan ditendang atau dikayuh. Detailnya ada di bawah.</span><span lang="en">Fins are swept, not kicked or pedalled. Details below.</span></span></div></li></ul><div class="panel-head"><h3 class="title"><span lang="id">Teknik finning yang benar</span><span lang="en">Correct finning technique</span></h3><p class="muted"><span lang="id">Kibasan yang benar membuatmu hemat udara, tidak cepat lelah, dan terlihat seperti pro.</span><span lang="en">Good finning saves air, saves energy, and makes you look like a pro.</span></p></div><ol class="steps"><li><b><span lang="id">Gerak dari pinggul</span><span lang="en">Move from the hips</span></b><span><span lang="id">Tenaga datang dari paha, bukan dari lutut.</span><span lang="en">Power comes from the thighs, not the knees.</span></span></li><li><b><span lang="id">Kaki panjang, lutut rileks</span><span lang="en">Long legs, relaxed knees</span></b><span><span lang="id">Kaki hampir lurus. Lutut sedikit lentur, tidak kaku dan tidak ditekuk ke dada.</span><span lang="en">Legs almost straight. Knees slightly soft, not locked and not pulled to the chest.</span></span></li><li><b><span lang="id">Ujung kaki menunjuk</span><span lang="en">Point your toes</span></b><span><span lang="id">Pergelangan kaki lurus seperti balerina, supaya bilah fin mendorong air.</span><span lang="en">Ankles extended like a ballerina, so the fin blade pushes water.</span></span></li><li><b><span lang="id">Kibasan pelan dan panjang</span><span lang="en">Slow, long strokes</span></b><span><span lang="id">Atas-bawah selebar bahu. Fin tetap di belakang badan.</span><span lang="en">Up and down about shoulder width. Fins stay behind your body.</span></span></li><li><b><span lang="id">Rasakan dorongan di dua arah</span><span lang="en">Feel it both ways</span></b><span><span lang="id">Kibasan turun dan naik sama-sama mendorong. Lalu luncur sejenak.</span><span lang="en">Both the down and up stroke push you. Then glide for a moment.</span></span></li></ol><div class="two"><div class="card"><h3 class="title"><svg class="icon ok-ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="id">Kibasan yang benar</span><span lang="en">Good finning</span></h3><ul><li><span lang="id">Badan horizontal, fin sejajar badan.</span><span lang="en">Body horizontal, fins in line with it.</span></li><li><span lang="id">Air di belakang fin terlihat tenang, tidak berbuih.</span><span lang="en">The water behind your fins stays calm, not frothy.</span></li><li><span lang="id">Napas tetap pelan dan teratur.</span><span lang="en">Breathing stays slow and steady.</span></li></ul></div><div class="card"><h3 class="title"><svg class="icon no-ic" aria-hidden="true"><use href="#i-close"/></svg><span lang="id">Kesalahan pemula</span><span lang="en">Beginner mistakes</span></h3><ul><li><span lang="id">Mengayuh seperti bersepeda: lutut ditekuk ke dada.</span><span lang="en">Pedalling like a bike: knees pulled to the chest.</span></li><li><span lang="id">Menendang cepat dan pendek, seperti berenang gaya bebas.</span><span lang="en">Fast, short kicks like freestyle swimming.</span></li><li><span lang="id">Fin turun terlalu dalam dan mengaduk pasir atau mengenai karang.</span><span lang="en">Fins dropping low, stirring sand or hitting coral.</span></li><li><span lang="id">Tangan ikut mengayuh.</span><span lang="en">Paddling with the hands.</span></li></ul></div></div><div class="alert"><svg class="icon " aria-hidden="true"><use href="#i-info"/></svg><div><span lang="id"><b>Lelah atau napas memburu?</b> Itu tanda kibasan terlalu cepat. Perlambat, perpanjang kibasan, lalu luncur.</span><span lang="en"><b>Tired or breathing hard?</b> Your strokes are too fast. Slow down, lengthen them, and glide.</span></div></div></section>
+<section class="panel" id="dodont"><div class="panel-head"><span class="stage"><span lang="id">Tahap 3 · Pelajari di rumah</span><span lang="en">Stage 3 · Learn at home</span></span><h2 class="headline"><span lang="id">7. Do & don't</span><span lang="en">7. Do & don't</span></h2></div><div class="two"><div class="card"><h3 class="title"><svg class="icon ok-ic" aria-hidden="true"><use href="#i-check"/></svg><span lang="id">Lakukan</span><span lang="en">Do</span></h3><ul><li><span lang="id">Napas pelan dan terus-menerus.</span><span lang="en">Breathe slowly and continuously.</span></li><li><span lang="id">Equalize setiap turun sekitar 1 m.</span><span lang="en">Equalize about every metre down.</span></li><li><span lang="id">Lihat instruktur setiap beberapa detik.</span><span lang="en">Check on the instructor every few seconds.</span></li><li><span lang="id">Jawab "OK?" dengan sinyal OK atau ada masalah.</span><span lang="en">Answer "OK?" with OK or something's wrong.</span></li><li><span lang="id">Naik pelan, tidak lebih cepat dari gelembung kecil.</span><span lang="en">Ascend slowly, no faster than small bubbles.</span></li><li><span lang="id">Ikuti safety stop 3 menit di sekitar 5 m.</span><span lang="en">Do the 3-minute safety stop at about 5 m.</span></li><li><span lang="id">Bilang ke instruktur kalau takut atau mual.</span><span lang="en">Tell the instructor if you're scared or nauseous.</span></li></ul></div><div class="card"><h3 class="title"><svg class="icon no-ic" aria-hidden="true"><use href="#i-close"/></svg><span lang="id">Jangan</span><span lang="en">Don't</span></h3><ul><li><span lang="id">Menahan napas.</span><span lang="en">Hold your breath.</span></li><li><span lang="id">Menyentuh, menginjak, atau berdiri di karang.</span><span lang="en">Touch, fin into, or stand on coral.</span></li><li><span lang="id">Memegang biota: bulu babi, ikan batu, lionfish, ubur-ubur.</span><span lang="en">Touch marine life: sea urchins, stonefish, lionfish, jellyfish.</span></li><li><span lang="id">Naik cepat saat panik.</span><span lang="en">Rush to the surface in a panic.</span></li><li><span lang="id">Menyelam saat pilek, mabuk, atau kurang tidur.</span><span lang="en">Dive with a cold, hangover, or no sleep.</span></li><li><span lang="id">Mengambil apa pun dari laut.</span><span lang="en">Take anything from the sea.</span></li></ul></div></div></section>
+<section class="panel" id="hari-h" data-day><div class="panel-head"><span class="stage"><span lang="id">Tahap 4 · Hari H</span><span lang="en">Stage 4 · Dive day</span></span><h2 class="headline"><span lang="id">8. Sebelum turun</span><span lang="en">8. Before you descend</span></h2><p class="muted"><span lang="id">Pagi hari H: datang tepat waktu, dengarkan briefing, kenali alat.</span><span lang="en">Dive morning: be on time, listen to the briefing, know your gear.</span></p></div><div class="figs"><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Mask"><rect class="strap" x="2" y="28" width="60" height="5" rx="2.5"/><rect class="sk" x="8" y="18" width="48" height="26" rx="10" style="fill:var(--panel)"/><rect class="glass" x="12" y="22" width="18" height="16" rx="6"/><rect class="glass" x="34" y="22" width="18" height="16" rx="6"/><path class="ln" d="M28 44 q4 -8 8 0"/></svg><div class="txt"><b><span lang="id">Mask</span><span lang="en">Mask</span></b><span><span lang="id">Supaya bisa melihat. Hidung ikut tertutup.</span><span lang="en">Lets you see. Covers your nose too.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Regulator"><path class="hose" d="M30 20 Q30 4 50 4 L64 4"/><circle class="sk" cx="30" cy="34" r="14" style="fill:var(--panel)"/><circle class="ln" cx="30" cy="34" r="7"/><rect class="sk" x="42" y="29" width="16" height="10" rx="4" style="fill:var(--text-dim)"/></svg><div class="txt"><b><span lang="id">Regulator</span><span lang="en">Regulator</span></b><span><span lang="id">Digigit di mulut, tempat bernapas dari tangki.</span><span lang="en">Held in your mouth; you breathe from the tank.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Alternate (octopus)"><path class="hose" d="M30 20 Q30 4 50 4 L64 4"/><circle class="sk" cx="30" cy="34" r="14" style="fill:var(--warn-bg)"/><circle class="ln" cx="30" cy="34" r="7"/><rect class="sk" x="42" y="29" width="16" height="10" rx="4" style="fill:var(--text-dim)"/></svg><div class="txt"><b><span lang="id">Alternate (octopus)</span><span lang="en">Alternate (octopus)</span></b><span><span lang="id">Regulator cadangan, biasanya kuning.</span><span lang="en">Spare regulator, usually yellow.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="BCD (Buoyancy Control Device)"><path class="sk" d="M18 8 h8 l6 8 l6 -8 h8 l8 12 v34 q0 6 -6 6 h-38 q-6 0 -6 -6 v-34 Z" style="fill:var(--info-bg)"/><path class="ln" d="M32 16 V60 M14 36 h12 M38 36 h12"/><rect class="tank" x="27" y="2" width="10" height="6" rx="2"/></svg><div class="txt"><b><span lang="id">BCD (Buoyancy Control Device)</span><span lang="en">BCD (Buoyancy Control Device)</span></b><span><span lang="id">Rompi pengatur apung, menempel ke tangki.</span><span lang="en">Buoyancy vest, attached to the tank.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="SPG (Submersible Pressure Gauge)"><path class="hose" d="M32 50 Q32 62 60 62"/><circle class="sk" cx="32" cy="28" r="22" style="fill:var(--panel)"/><path class="ok-arc" d="M16 38 A18 18 0 0 1 32 10"/><path class="warn-arc" d="M32 10 A18 18 0 0 1 48 38"/><path class="needle" d="M32 28 L22 16"/><circle class="dot" cx="32" cy="28" r="3"/></svg><div class="txt"><b><span lang="id">SPG (Submersible Pressure Gauge)</span><span lang="en">SPG (Submersible Pressure Gauge)</span></b><span><span lang="id">Pengukur sisa udara di tangki.</span><span lang="en">Shows the air left in the tank.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Weights"><rect class="strap" x="2" y="28" width="60" height="6" rx="3"/><rect class="sk" x="10" y="22" width="10" height="18" rx="3" style="fill:var(--text-dim)"/><rect class="sk" x="27" y="22" width="10" height="18" rx="3" style="fill:var(--text-dim)"/><rect class="sk" x="44" y="22" width="10" height="18" rx="3" style="fill:var(--text-dim)"/><rect class="sk" x="52" y="25" width="10" height="12" rx="2" style="fill:var(--panel)"/></svg><div class="txt"><b><span lang="id">Pemberat</span><span lang="en">Weights</span></b><span><span lang="id">Membantu turun. Ada pelepas cepat.</span><span lang="en">Help you sink. Has a quick release.</span></span></div></div><div class="fig"><svg class="art" viewBox="0 0 64 64" role="img" aria-label="Fins"><path class="sk" d="M10 4 h14 l6 40 q2 14 -10 16 q-14 -2 -12 -16 Z" style="fill:var(--brand-dim)"/><path class="sk" d="M36 4 h14 l6 40 q2 14 -10 16 q-14 -2 -12 -16 Z" style="fill:var(--brand-dim)"/><path class="ln" d="M14 4 q3 12 0 20 M40 4 q3 12 0 20"/></svg><div class="txt"><b><span lang="id">Fin</span><span lang="en">Fins</span></b><span><span lang="id">Sirip kaki untuk mendorong.</span><span lang="en">Push you through the water.</span></span></div></div></div><div class="panel-head"><h3 class="title"><span lang="id">Buddy check: BWRAF</span><span lang="en">Buddy check: BWRAF</span></h3><p class="muted"><span lang="id">Dilakukan bersama sebelum masuk air. BWRAF = BCD, Weights (pemberat), Releases (pengunci), Air (udara), Final OK. Hafalan: <i>Begin With Review And Friend</i>.</span><span lang="en">Done together before entering the water. BWRAF = BCD, Weights, Releases, Air, Final OK. Memory aid: <i>Begin With Review And Friend</i>.</span></p></div><ol class="steps"><li><b><span lang="id">B · BCD</span><span lang="en">B · BCD</span></b><span><span lang="id">Bisa diisi dan dikempiskan.</span><span lang="en">Inflates and deflates.</span></span></li><li><b><span lang="id">W · Weights</span><span lang="en">W · Weights</span></b><span><span lang="id">Pemberat terpasang, pelepasnya terlihat.</span><span lang="en">Weights on, release visible.</span></span></li><li><b><span lang="id">R · Releases</span><span lang="en">R · Releases</span></b><span><span lang="id">Semua strap dan buckle terkunci.</span><span lang="en">All straps and buckles fastened.</span></span></li><li><b><span lang="id">A · Air</span><span lang="en">A · Air</span></b><span><span lang="id">Tangki terbuka, napas lancar dari kedua regulator.</span><span lang="en">Tank open, both regulators breathe fine.</span></span></li><li><b><span lang="id">F · Final OK</span><span lang="en">F · Final OK</span></b><span><span lang="id">Mask, fin, siap. Saling beri sinyal OK.</span><span lang="en">Mask and fins on. Exchange OK signals.</span></span></li></ol></section>
+<section class="panel" id="pro" data-day><div class="panel-head"><span class="stage"><span lang="id">Tahap 4 · Hari H</span><span lang="en">Stage 4 · Dive day</span></span><h2 class="headline"><span lang="id">9. Pemula tapi kayak pro</span><span lang="en">9. Beginner, but like a pro</span></h2><p class="muted"><span lang="id">Yang membedakan diver tenang dari diver panik.</span><span lang="en">What separates a calm diver from a panicked one.</span></p></div><ul class="list"><li><span class="lead">1</span><div class="txt"><b><span lang="id">Rileks sebelum turun</span><span lang="en">Relax before descending</span></b><span><span lang="id">Di permukaan, ambil 5 napas pelan. Turun pelan bersama instruktur.</span><span lang="en">At the surface, take 5 slow breaths. Descend slowly with the instructor.</span></span></div></li><li><span class="lead">2</span><div class="txt"><b><span lang="id">Badan horizontal</span><span lang="en">Stay horizontal</span></b><span><span lang="id">Posisi seperti tengkurap, bukan berdiri di air.</span><span lang="en">Lie flat like on your stomach, not upright.</span></span></div></li><li><span class="lead">3</span><div class="txt"><b><span lang="id">Tangan diam</span><span lang="en">Quiet hands</span></b><span><span lang="id">Lipat tangan di depan dada atau perut.</span><span lang="en">Fold your hands in front of your chest or belly.</span></span></div></li><li><span class="lead">4</span><div class="txt"><b><span lang="id">Gerak sedikit = hemat udara</span><span lang="en">Less movement = less air</span></b><span><span lang="id">Kibasan fin pelan dan panjang. Jangan buru-buru.</span><span lang="en">Slow, long fin strokes. No rushing.</span></span></div></li><li><span class="lead">5</span><div class="txt"><b><span lang="id">Jaga jarak dari karang</span><span lang="en">Keep off the reef</span></b><span><span lang="id">Sekitar 1–2 m. Pasir yang teraduk merusak pemandangan.</span><span lang="en">About 1–2 m. Stirred-up sand ruins the view.</span></span></div></li><li><span class="lead">6</span><div class="txt"><b><span lang="id">Mask tidak berembun</span><span lang="en">Fog-free mask</span></b><span><span lang="id">Oles anti-fog atau sabun bayi, bilas sebentar.</span><span lang="en">Use anti-fog or baby shampoo, rinse lightly.</span></span></div></li><li><span class="lead">7</span><div class="txt"><b><span lang="id">Rambut dan sunscreen</span><span lang="en">Hair and sunscreen</span></b><span><span lang="id">Rambut diikat, jauh dari tepi mask. Sunscreen jangan di dahi supaya tidak masuk mata.</span><span lang="en">Tie hair back, away from the mask seal. Keep sunscreen off your forehead so it doesn't sting your eyes.</span></span></div></li><li><span class="lead">8</span><div class="txt"><b><span lang="id">Kamera serahkan ke fotografer</span><span lang="en">Leave the camera to the photographer</span></b><span><span lang="id">Fokus menikmati dive. Foto urusan fotografer dive center.</span><span lang="en">Focus on enjoying the dive. Photos are the dive center photographer's job.</span></span></div></li></ul></section>
+<section class="panel" id="masalah" data-day><div class="panel-head"><span class="stage"><span lang="id">Tahap 4 · Hari H</span><span lang="en">Stage 4 · Dive day</span></span><h2 class="headline"><span lang="id">10. Kalau ada masalah</span><span lang="en">10. If something goes wrong</span></h2><p class="muted"><span lang="id">Rumus utama: stop, napas, pikir, lalu bertindak.</span><span lang="en">The rule: stop, breathe, think, then act.</span></p></div><div class="table-card"><table class="tbl"><thead><tr><th><span lang="id">Situasi</span><span lang="en">Situation</span></th><th><span lang="id">Yang dilakukan</span><span lang="en">What to do</span></th></tr></thead><tbody><tr><td><span lang="id">Telinga sakit</span><span lang="en">Ear pain</span></td><td><span lang="id">Stop turun, naik sedikit, equalize lagi, beri sinyal ke instruktur.</span><span lang="en">Stop descending, go up a little, equalize again, signal the instructor.</span></td></tr><tr><td><span lang="id">Mask kemasukan air</span><span lang="en">Water in the mask</span></td><td><span lang="id">Tenang, napas lewat mulut, bersihkan mask (bagian 6).</span><span lang="en">Stay calm, breathe through your mouth, clear the mask (section 6).</span></td></tr><tr><td><span lang="id">Regulator lepas</span><span lang="en">Regulator out</span></td><td><span lang="id">Keluarkan gelembung kecil, lakukan arm sweep, purge, napas.</span><span lang="en">Blow small bubbles, arm sweep, purge, breathe.</span></td></tr><tr><td><span lang="id">Panik atau sesak</span><span lang="en">Panic or breathless</span></td><td><span lang="id">Berhenti bergerak, pegang instruktur, sinyal ada masalah, napas pelan.</span><span lang="en">Stop moving, hold the instructor, signal a problem, breathe slowly.</span></td></tr><tr><td><span lang="id">Udara habis</span><span lang="en">Out of air</span></td><td><span lang="id">Sinyal kehabisan udara, ambil alternate instruktur. Jarang terjadi, instruktur memantau.</span><span lang="en">Signal out of air, take the instructor's alternate. Rare; the instructor monitors it.</span></td></tr><tr><td><span lang="id">Kram kaki</span><span lang="en">Leg cramp</span></td><td><span lang="id">Berhenti mengibas, sinyal, tarik ujung fin ke arah badan.</span><span lang="en">Stop finning, signal, pull the fin tip toward you.</span></td></tr><tr><td><span lang="id">Mual</span><span lang="en">Nausea</span></td><td><span lang="id">Bilang sebelum turun. Kalau muntah di bawah air, tetap gigit regulator.</span><span lang="en">Say so before descending. If you vomit underwater, keep the regulator in.</span></td></tr><tr><td><span lang="id">Terpisah</span><span lang="en">Separated</span></td><td><span lang="id">Lihat sekeliling maksimal 1 menit, lalu naik pelan dan tunggu di permukaan.</span><span lang="en">Look around for up to 1 minute, then ascend slowly and wait at the surface.</span></td></tr></tbody></table></div></section>
+<section class="panel" id="setelah"><div class="panel-head"><span class="stage"><span lang="id">Tahap 5 · Setelah menyelam</span><span lang="en">Stage 5 · After the dive</span></span><h2 class="headline"><span lang="id">11. Setelah menyelam</span><span lang="en">11. After the dive</span></h2></div><ul class="list"><li><span class="lead">1</span><div class="txt"><b><span lang="id">Jangan langsung terbang</span><span lang="en">Don't fly right away</span></b><span><span lang="id">Tunggu minimal 12 jam setelah satu dive, 18 jam jika beberapa dive (pedoman umum DAN, Divers Alert Network).</span><span lang="en">Wait at least 12 hours after one dive, 18 hours after several (general guideline from DAN, Divers Alert Network).</span></span></div></li><li><span class="lead">2</span><div class="txt"><b><span lang="id">Minum dan istirahat</span><span lang="en">Hydrate and rest</span></b><span><span lang="id">Banyak air putih. Hindari olahraga berat hari itu.</span><span lang="en">Drink plenty of water. Avoid hard exercise that day.</span></span></div></li><li><span class="lead">3</span><div class="txt"><b><span lang="id">Kenali gejala bahaya</span><span lang="en">Know the warning signs</span></b><span><span lang="id">Nyeri sendi, kesemutan, pusing, sesak, atau lelah berlebihan dalam 24 jam: segera lapor dive center.</span><span lang="en">Joint pain, tingling, dizziness, breathlessness, or unusual fatigue within 24 hours: tell the dive center right away.</span></span></div></li><li><span class="lead">4</span><div class="txt"><b><span lang="id">Catat pengalaman</span><span lang="en">Log the dive</span></b><span><span lang="id">Kedalaman, durasi, yang dilihat. Bisa jadi awal kursus Open Water.</span><span lang="en">Depth, time, what you saw. A first step toward the Open Water course.</span></span></div></li></ul></section>
+<section class="panel" id="checklist" data-day><div class="panel-head"><span class="stage"><span lang="id">Tahap 5 · Setelah menyelam</span><span lang="en">Stage 5 · After the dive</span></span><h2 class="headline"><span lang="id">12. Checklist ringkas</span><span lang="en">12. Quick checklist</span></h2><p class="muted"><span lang="id">Buka ini di pagi hari H.</span><span lang="en">Open this on dive morning.</span></p></div><div class="chkhead"><span class="meter" aria-hidden="true"><i></i></span><span class="small ckc"></span><button type="button" class="btn" data-ck="reset"><svg class="icon " aria-hidden="true"><use href="#i-refresh"/></svg><span lang="id">Ulang</span><span lang="en">Reset</span></button></div><ul class="list checklist"><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="0"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Form medis diisi jujur</span><span lang="en">Medical form filled in honestly</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="1"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Tidak pilek, tidur cukup, tanpa alkohol</span><span lang="en">No cold, slept well, no alcohol</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="2"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Hand signals sudah dilatih bareng Redy</span><span lang="en">Hand signals practised with Redy</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="3"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Obat anti mabuk diminum sebelum naik kapal</span><span lang="en">Seasickness tablet taken before boarding</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="4"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Ikut briefing instruktur sampai selesai</span><span lang="en">Attended the full instructor briefing</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="5"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Buddy check BWRAF selesai</span><span lang="en">BWRAF buddy check done</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="6"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Ingat safety stop: 3 menit di 5 m sebelum ke permukaan</span><span lang="en">Remember the safety stop: 3 minutes at 5 m before surfacing</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="7"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Ingat: napas terus, equalize sering, dekat instruktur</span><span lang="en">Remember: keep breathing, equalize often, stay close</span></span></button></li><li><button type="button" class="chk" role="checkbox" aria-checked="false" data-k="8"><span class="box"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl"><span lang="id">Jadwal pulang punya buffer; jika naik pesawat, minimal 18 jam setelah dive terakhir</span><span lang="en">Return trip has a buffer; if flying, at least 18 hours after the last dive</span></span></button></li></ul><p class="small"><span lang="id">Handbook ini bekal awal, bukan pengganti briefing instruktur. Ikuti selalu arahan instruktur di lokasi.</span><span lang="en">This handbook is a primer, not a substitute for the instructor briefing. Always follow the instructor on site.</span></p></section>
+  </main>
+</div>
+<nav class="bbar" aria-label="Navigasi bagian / Section navigation">
+  <span class="prog" aria-hidden="true"></span>
+  <button type="button" class="cur" data-open="sheet" aria-haspopup="dialog">
+    <span class="t"><span class="st"></span><span class="ti"></span></span><svg class="icon " aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+  <button type="button" class="iconbtn" data-step="-1" aria-label="Bagian sebelumnya / Previous section"><svg class="icon " aria-hidden="true"><use href="#i-left"/></svg></button>
+  <button type="button" class="iconbtn" data-step="1" aria-label="Bagian berikutnya / Next section"><svg class="icon " aria-hidden="true"><use href="#i-right"/></svg></button>
+  <button type="button" class="iconbtn sos" data-go="masalah" aria-label="Kalau ada masalah / If something goes wrong"><svg class="icon " aria-hidden="true"><use href="#i-warning"/></svg></button>
+</nav><div class="scrim" data-close></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div class="sheet-top"><h2 class="headline" id="sheet-title"><span lang="id">Isi handbook</span><span lang="en">Contents</span></h2>
+      <button type="button" class="iconbtn" data-close aria-label="Tutup / Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="search"><svg class="icon " aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Cari: equalize, kram, SPG…" aria-label="Cari di handbook / Search the handbook">
+      <button type="button" class="iconbtn clear" hidden aria-label="Hapus pencarian / Clear search"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="sheet-body">
+    <div class="tools">
+      <button type="button" class="tool" data-tool="dayof" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-bolt"/></svg><span><span lang="id">Mode hari H</span><span lang="en">Dive-day mode</span></span></button>
+      <button type="button" class="tool" data-tool="trainer"><svg class="icon " aria-hidden="true"><use href="#i-thumb"/></svg><span><span lang="id">Latihan sinyal</span><span lang="en">Signal practice</span></span></button>
+      <button type="button" class="tool" data-tool="checklist"><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg><span><span lang="id">Checklist</span><span lang="en">Checklist</span> <b class="ckc"></b></span></button>
+      <button type="button" class="tool sos" data-go="masalah"><svg class="icon " aria-hidden="true"><use href="#i-warning"/></svg><span><span lang="id">Kalau ada masalah</span><span lang="en">If something goes wrong</span></span></button>
+    </div>
+    <div class="toc"><h3><span lang="id">Tahap 1 · Pahami</span><span lang="en">Stage 1 · Understand</span></h3><a href="#aturan" data-go="aturan"><span class="n">1</span><span><span lang="id">Aturan emas</span><span lang="en">Golden rules</span></span><svg class="icon day" aria-hidden="true"><use href="#i-bolt"/></svg></a><a href="#apa" data-go="apa"><span class="n">2</span><span><span lang="id">Apa itu discovery diving</span><span lang="en">What is discovery diving</span></span></a><h3><span lang="id">Tahap 2 · Sebelum berangkat</span><span lang="en">Stage 2 · Before the trip</span></h3><a href="#persiapan" data-go="persiapan"><span class="n">3</span><span><span lang="id">Persiapan</span><span lang="en">Preparation</span></span></a><a href="#laut" data-go="laut"><span class="n">4</span><span><span lang="id">Cuaca dan laut</span><span lang="en">Weather and sea</span></span></a><h3><span lang="id">Tahap 3 · Pelajari di rumah</span><span lang="en">Stage 3 · Learn at home</span></h3><a href="#sinyal" data-go="sinyal"><span class="n">5</span><span><span lang="id">Hand signals</span><span lang="en">Hand signals</span></span><svg class="icon day" aria-hidden="true"><use href="#i-bolt"/></svg></a><a href="#skill" data-go="skill"><span class="n">6</span><span><span lang="id">Skill dasar</span><span lang="en">Basic skills</span></span></a><a href="#dodont" data-go="dodont"><span class="n">7</span><span><span lang="id">Do & don't</span><span lang="en">Do & don't</span></span></a><h3><span lang="id">Tahap 4 · Hari H</span><span lang="en">Stage 4 · Dive day</span></h3><a href="#hari-h" data-go="hari-h"><span class="n">8</span><span><span lang="id">Sebelum turun</span><span lang="en">Before you descend</span></span><svg class="icon day" aria-hidden="true"><use href="#i-bolt"/></svg></a><a href="#pro" data-go="pro"><span class="n">9</span><span><span lang="id">Kayak pro</span><span lang="en">Like a pro</span></span><svg class="icon day" aria-hidden="true"><use href="#i-bolt"/></svg></a><a href="#masalah" data-go="masalah"><span class="n">10</span><span><span lang="id">Kalau ada masalah</span><span lang="en">If something goes wrong</span></span><svg class="icon day" aria-hidden="true"><use href="#i-bolt"/></svg></a><h3><span lang="id">Tahap 5 · Setelah menyelam</span><span lang="en">Stage 5 · After the dive</span></h3><a href="#setelah" data-go="setelah"><span class="n">11</span><span><span lang="id">Setelah menyelam</span><span lang="en">After the dive</span></span></a><a href="#checklist" data-go="checklist"><span class="n">12</span><span><span lang="id">Checklist</span><span lang="en">Checklist</span></span><svg class="icon day" aria-hidden="true"><use href="#i-bolt"/></svg></a></div>
+    <div class="results" hidden></div>
+  </div>
+  <div class="sheet-foot">
+    <div class="segmented" role="group" aria-label="Ukuran teks / Text size">
+      <button type="button" data-zoom="1" aria-pressed="true">A</button>
+      <button type="button" data-zoom="1.12" aria-pressed="false" style="font-size:16px">A</button>
+      <button type="button" data-zoom="1.25" aria-pressed="false" style="font-size:18px">A</button>
+    </div>
+    <span class="grow"></span>
+    <div class="segmented" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-set-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div><div class="trainer" id="trainer" role="dialog" aria-modal="true" aria-labelledby="tr-title" aria-hidden="true">
+  <div class="tr-top"><h2 class="headline grow" id="tr-title"><span lang="id">Latihan hand signal</span><span lang="en">Hand signal practice</span></h2>
+    <button type="button" class="iconbtn" data-tr="shuffle" aria-label="Acak / Shuffle"><svg class="icon " aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+    <button type="button" class="iconbtn" data-close aria-label="Tutup / Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="tr-known"><span class="small tr-count"></span><span class="meter"><i></i></span><span class="small tr-kn"></span></div>
+  <div class="tr-stage" aria-live="polite">
+    <div class="tr-art"></div>
+    <div class="tr-ans hide"><span class="q"><span lang="id">Sinyal apa ini? Ketuk untuk melihat jawaban.</span><span lang="en">What does this mean? Tap to reveal.</span></span><b></b><span class="how"></span><span class="mean"></span></div>
+  </div>
+  <div class="tr-ctl">
+    <button type="button" class="iconbtn" data-tr="prev" aria-label="Sebelumnya / Previous"><svg class="icon " aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button type="button" class="btn" data-tr="again"><span lang="id">Belum hafal</span><span lang="en">Not yet</span></button>
+    <button type="button" class="btn btn-primary" data-tr="main"></button>
+    <button type="button" class="iconbtn" data-tr="next" aria-label="Berikutnya / Next"><svg class="icon " aria-hidden="true"><use href="#i-right"/></svg></button>
+  </div>
+</div>
+<div class="snack" role="status"><span class="grow"></span><button type="button" data-snack="go"></button><button type="button" class="iconbtn" data-snack="x" aria-label="Tutup / Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  // Language: remembered per viewer when storage works; the page renders without it.
+  function setLang(l) {
+    root.dataset.lang = l; root.setAttribute("lang", l);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setLang === l)); });
+    try { localStorage.setItem("supership-artifact-lang", l); } catch (e) { /* storage blocked: the choice applies to this view only */ }
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setLang); }); });
+  var saved = null;
+  try { saved = localStorage.getItem("supership-artifact-lang"); } catch (e) { saved = null; }
+  setLang(saved === "en" ? "en" : "id");
+
+  // Tabs
+  var tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(function (t) { t.addEventListener("click", function () {
+    tabs.forEach(function (o) { var on = o === t; o.setAttribute("aria-selected", String(on)); document.getElementById(o.getAttribute("aria-controls")).hidden = !on; });
+  }); });
+
+  // Drawer: mark the section in view
+  var links = document.querySelectorAll(".drawer a");
+  var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+  function mark() {
+    var y = window.scrollY + 120, idx = 0;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle("on", i === idx); });
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>
+<script>
+{
+const SECS = [{"id": "ringkasan", "n": "", "title": {"id": "Ringkasan", "en": "Overview"}, "stage": {"id": "Handbook discovery diving", "en": "Discovery diving handbook"}}, {"id": "aturan", "n": "1", "title": {"id": "Aturan emas", "en": "Golden rules"}, "stage": {"id": "Tahap 1 · Pahami", "en": "Stage 1 · Understand"}}, {"id": "apa", "n": "2", "title": {"id": "Apa itu discovery diving", "en": "What is discovery diving"}, "stage": {"id": "Tahap 1 · Pahami", "en": "Stage 1 · Understand"}}, {"id": "persiapan", "n": "3", "title": {"id": "Persiapan", "en": "Preparation"}, "stage": {"id": "Tahap 2 · Sebelum berangkat", "en": "Stage 2 · Before the trip"}}, {"id": "laut", "n": "4", "title": {"id": "Cuaca dan laut", "en": "Weather and sea"}, "stage": {"id": "Tahap 2 · Sebelum berangkat", "en": "Stage 2 · Before the trip"}}, {"id": "sinyal", "n": "5", "title": {"id": "Hand signals", "en": "Hand signals"}, "stage": {"id": "Tahap 3 · Pelajari di rumah", "en": "Stage 3 · Learn at home"}}, {"id": "skill", "n": "6", "title": {"id": "Skill dasar", "en": "Basic skills"}, "stage": {"id": "Tahap 3 · Pelajari di rumah", "en": "Stage 3 · Learn at home"}}, {"id": "dodont", "n": "7", "title": {"id": "Do & don't", "en": "Do & don't"}, "stage": {"id": "Tahap 3 · Pelajari di rumah", "en": "Stage 3 · Learn at home"}}, {"id": "hari-h", "n": "8", "title": {"id": "Sebelum turun", "en": "Before you descend"}, "stage": {"id": "Tahap 4 · Hari H", "en": "Stage 4 · Dive day"}}, {"id": "pro", "n": "9", "title": {"id": "Kayak pro", "en": "Like a pro"}, "stage": {"id": "Tahap 4 · Hari H", "en": "Stage 4 · Dive day"}}, {"id": "masalah", "n": "10", "title": {"id": "Kalau ada masalah", "en": "If something goes wrong"}, "stage": {"id": "Tahap 4 · Hari H", "en": "Stage 4 · Dive day"}}, {"id": "setelah", "n": "11", "title": {"id": "Setelah menyelam", "en": "After the dive"}, "stage": {"id": "Tahap 5 · Setelah menyelam", "en": "Stage 5 · After the dive"}}, {"id": "checklist", "n": "12", "title": {"id": "Checklist", "en": "Checklist"}, "stage": {"id": "Tahap 5 · Setelah menyelam", "en": "Stage 5 · After the dive"}}];
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const root = document.documentElement, body = document.body;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("dive-hb-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("dive-hb-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const lang = () => root.dataset.lang === "en" ? "en" : "id";
+const L = (o) => o[lang()];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phone = () => matchMedia("(max-width: 860px)").matches;
+const secEls = SECS.map(s => document.getElementById(s.id));
+const visible = () => SECS.map((s, i) => i).filter(i => secEls[i] && secEls[i].offsetParent !== null);
+
+/* ---------- Where am I ---------- */
+let cur = 0, lastY = window.scrollY, ticking = false, saveT = 0;
+const bar = $(".bbar"), appbar = $(".appbar"), prog = $(".bbar .prog");
+function locate() {
+  const vis = visible(); let idx = vis[0] || 0;
+  vis.forEach(i => { if (secEls[i].getBoundingClientRect().top <= 140) idx = i; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = vis[vis.length - 1];
+  return idx;
+}
+function paint() {
+  ticking = false;
+  const y = window.scrollY, idx = locate();
+  if (idx !== cur) { cur = idx; label(); clearTimeout(saveT); saveT = setTimeout(() => store.set("last", SECS[cur].id), 800); }
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (prog) prog.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
+  if (phone() && appbar) {
+    if (y > lastY + 6 && y > 140) appbar.classList.add("hide");
+    else if (y < lastY - 6 || y < 140) appbar.classList.remove("hide");
+  }
+  lastY = y;
+}
+function label() {
+  const s = SECS[cur];
+  if (bar) { $(".st", bar).textContent = L(s.stage); $(".ti", bar).textContent = (s.n ? s.n + ". " : "") + L(s.title); }
+  $$(".toc a").forEach(a => a.classList.toggle("on", a.dataset.go === s.id));
+  $$(".drawer a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + s.id));
+}
+window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+window.addEventListener("resize", () => { if (!phone() && appbar) appbar.classList.remove("hide"); });
+
+function go(id, q) {
+  const el = document.getElementById(id); if (!el) return;
+  if (el.offsetParent === null) setDay(false);
+  closeAll();
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  if (q) flash(el, q);
+}
+function step(d) {
+  const vis = visible(); const at = vis.indexOf(cur);
+  const to = vis[Math.max(0, Math.min(vis.length - 1, (at < 0 ? 0 : at) + d))];
+  go(SECS[to].id);
+}
+function flash(el, q) {
+  const hit = $$('[lang="' + lang() + '"]', el).find(n => n.textContent.toLowerCase().includes(q));
+  if (!hit) return;
+  setTimeout(() => { hit.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); hit.classList.add("hit"); setTimeout(() => hit.classList.remove("hit"), 2200); }, reduce ? 0 : 450);
+}
+
+/* ---------- Dialogs ---------- */
+const scrim = $(".scrim"), sheet = $("#sheet"), trainer = $("#trainer"), q = $("#q");
+let opener = null;
+function open(el, focusEl) {
+  opener = document.activeElement; closeAll(true);
+  el.classList.add("on"); el.setAttribute("aria-hidden", "false"); scrim.classList.add("on");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => (focusEl || $("[data-close]", el)).focus({ preventScroll: true }), 60);
+}
+function closeAll(keepFocus) {
+  [sheet, trainer].forEach(el => { el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); });
+  scrim.classList.remove("on"); document.body.style.overflow = "";
+  if (!keepFocus && opener && opener.focus) opener.focus({ preventScroll: true });
+}
+function openSheet(withSearch) {
+  label(); open(sheet, withSearch ? q : null);
+  const on = $(".toc a.on"); if (on) on.scrollIntoView({ block: "center" });
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-open],[data-close],[data-go],[data-step],[data-tool],[data-zoom],[data-ck]");
+  if (!t) return;
+  if (t.dataset.open === "sheet") openSheet(false);
+  else if (t.hasAttribute("data-close")) closeAll();
+  else if (t.dataset.go) { e.preventDefault(); go(t.dataset.go, t.dataset.q); }
+  else if (t.dataset.step) step(+t.dataset.step);
+  else if (t.dataset.tool === "dayof") { setDay(!body.classList.contains("dayof")); closeAll(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
+  else if (t.dataset.tool === "trainer") openTrainer();
+  else if (t.dataset.tool === "checklist") go("checklist");
+  else if (t.dataset.tool === "search") openSheet(true);
+  else if (t.dataset.zoom) setZoom(t.dataset.zoom);
+  else if (t.dataset.ck === "reset") { ck = {}; store.set("ck", ck); paintCk(); }
+});
+document.addEventListener("keydown", e => {
+  const typing = /input|textarea/i.test((e.target.tagName || ""));
+  const anyOpen = sheet.classList.contains("on") || trainer.classList.contains("on");
+  if (e.key === "Escape" && anyOpen) { closeAll(); return; }
+  if (trainer.classList.contains("on")) {
+    if (e.key === "ArrowRight") tr(1); else if (e.key === "ArrowLeft") tr(-1);
+    else if (e.key === " " || e.key === "Enter") { if (!e.target.closest("button")) { e.preventDefault(); mainBtn(); } }
+    return;
+  }
+  if (typing || anyOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); openSheet(true); }
+  else if (e.key === "j") step(1); else if (e.key === "k") step(-1);
+});
+// Focus stays inside an open dialog
+document.addEventListener("focusin", e => {
+  const d = [sheet, trainer].find(x => x.classList.contains("on"));
+  if (d && !d.contains(e.target)) { const f = $("button, input", d); if (f) f.focus(); }
+});
+// Swipe the sheet or trainer down to close
+[sheet, trainer].forEach(d => {
+  let y0 = null;
+  d.addEventListener("touchstart", e => { const sb = $(".sheet-body", d); y0 = (!sb || sb.scrollTop <= 0) && !e.target.closest(".tr-stage,input") ? e.touches[0].clientY : null; }, { passive: true });
+  d.addEventListener("touchmove", e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) d.style.transform = "translateY(" + dy + "px)"; }, { passive: true });
+  d.addEventListener("touchend", e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; d.style.transform = ""; y0 = null; if (dy > 90) closeAll(); });
+});
+
+/* ---------- Search ---------- */
+const results = $(".results"), toc = $(".toc"), tools = $(".tools"), clear = $(".search .clear");
+function search() {
+  const s = q.value.trim().toLowerCase();
+  clear.hidden = !s; toc.hidden = !!s; tools.hidden = !!s; results.hidden = !s;
+  results.textContent = "";
+  if (!s) return;
+  let found = 0;
+  SECS.forEach((sec, i) => {
+    const el = secEls[i]; if (!el) return;
+    const text = $$('[lang="' + lang() + '"]', el).map(n => n.textContent).join(" ").replace(/\s+/g, " ");
+    const at = text.toLowerCase().indexOf(s); if (at < 0) return;
+    found++;
+    const b = document.createElement("button"); b.type = "button"; b.dataset.go = sec.id; b.dataset.q = s;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = sec.n || "·";
+    const t = document.createElement("span"); t.className = "t";
+    const h = document.createElement("span"); h.textContent = L(sec.title);
+    const sn = document.createElement("span"); sn.className = "s";
+    const a = Math.max(0, at - 36), z = Math.min(text.length, at + s.length + 48);
+    sn.append((a > 0 ? "…" : "") + text.slice(a, at));
+    const m = document.createElement("mark"); m.textContent = text.slice(at, at + s.length); sn.append(m);
+    sn.append(text.slice(at + s.length, z) + (z < text.length ? "…" : ""));
+    t.append(h, sn); b.append(n, t); results.append(b);
+  });
+  if (!found) { const p = document.createElement("p"); p.className = "empty"; p.textContent = lang() === "en" ? "Nothing found for “" + q.value.trim() + "”." : "Tidak ada hasil untuk “" + q.value.trim() + "”."; results.append(p); }
+}
+q.addEventListener("input", search);
+q.addEventListener("keydown", e => { if (e.key === "Enter") { const f = $("button", results); if (f) f.click(); } });
+clear.addEventListener("click", () => { q.value = ""; search(); q.focus(); });
+
+/* ---------- Day-of mode ---------- */
+function setDay(on) {
+  body.classList.toggle("dayof", on); store.set("dayof", on);
+  $$('[data-tool="dayof"][aria-pressed]').forEach(b => b.setAttribute("aria-pressed", String(on)));
+  $$(".drawer a").forEach(a => { const el = document.querySelector(a.getAttribute("href")); if (el && !el.hasAttribute("data-day")) a.toggleAttribute("data-off", true); });
+  requestAnimationFrame(paint);
+}
+
+/* ---------- Text size ---------- */
+function setZoom(z) {
+  const main = $(".main"); main.style.zoom = z === "1" ? "" : z; store.set("zoom", z);
+  $$("[data-zoom]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.zoom === z)));
+}
+
+/* ---------- Checklist ---------- */
+let ck = store.get("ck", {});
+const chks = $$(".chk");
+function paintCk() {
+  let done = 0;
+  chks.forEach(b => { const on = !!ck[b.dataset.k]; b.setAttribute("aria-checked", String(on)); if (on) done++; });
+  const pct = chks.length ? done / chks.length * 100 : 0;
+  $$(".chkhead .meter i").forEach(i => i.style.width = pct + "%");
+  $$(".ckc").forEach(c => c.textContent = done + "/" + chks.length);
+}
+chks.forEach(b => b.addEventListener("click", () => { ck[b.dataset.k] = !ck[b.dataset.k]; store.set("ck", ck); paintCk(); }));
+
+/* ---------- Signal trainer ---------- */
+const cards = $$("#sinyal .fig");
+let order = cards.map((c, i) => i), ti = 0, shown = false, known = store.get("known", {});
+const ans = $(".tr-ans", trainer), stageEl = $(".tr-stage", trainer);
+function rTr() {
+  const c = cards[order[ti]]; if (!c) return;
+  const art = $(".tr-art", trainer); art.textContent = ""; art.append($("svg.art", c).cloneNode(true));
+  const spans = $$(".txt > *", c);
+  ["b", ".how", ".mean"].forEach((sel, k) => { const tgt = $(sel, ans); tgt.textContent = ""; if (spans[k]) Array.from(spans[k].childNodes).forEach(n => tgt.append(n.cloneNode(true))); });
+  ans.classList.toggle("hide", !shown);
+  $(".q", ans).style.display = shown ? "none" : "";
+  $('[data-tr="main"]', trainer).textContent = shown ? (lang() === "en" ? "Got it, next" : "Hafal, lanjut") : (lang() === "en" ? "Show answer" : "Lihat jawaban");
+  $('[data-tr="again"]', trainer).hidden = !shown;
+  const k = Object.keys(known).filter(x => known[x]).length;
+  $(".tr-count", trainer).textContent = (ti + 1) + " / " + cards.length;
+  $(".tr-kn", trainer).textContent = (lang() === "en" ? "Known " : "Hafal ") + k + "/" + cards.length;
+  $(".tr-known .meter i", trainer).style.width = (k / cards.length * 100) + "%";
+}
+function tr(d) { ti = (ti + d + cards.length) % cards.length; shown = false; rTr(); }
+function mainBtn() { if (!shown) { shown = true; rTr(); } else { known[order[ti]] = true; store.set("known", known); tr(1); } }
+function openTrainer() { shown = false; rTr(); open(trainer, $('[data-tr="main"]', trainer)); }
+trainer.addEventListener("click", e => {
+  const b = e.target.closest("[data-tr]");
+  if (!b) { if (e.target.closest(".tr-stage") && !shown) { shown = true; rTr(); } return; }
+  const a = b.dataset.tr;
+  if (a === "next") tr(1); else if (a === "prev") tr(-1); else if (a === "main") mainBtn();
+  else if (a === "again") { known[order[ti]] = false; store.set("known", known); tr(1); }
+  else if (a === "shuffle") { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } ti = 0; shown = false; rTr(); }
+});
+let x0 = null;
+stageEl.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+stageEl.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) tr(dx < 0 ? 1 : -1); });
+
+/* ---------- Resume reading ---------- */
+const snack = $(".snack");
+function hideSnack() { snack.classList.remove("on"); }
+const last = store.get("last", null);
+if (!location.hash && last && last !== "ringkasan") {
+  const s = SECS.find(x => x.id === last);
+  if (s) {
+    $(".grow", snack).textContent = (lang() === "en" ? "Continue from " : "Lanjutkan dari ") + (s.n ? s.n + ". " : "") + L(s.title) + "?";
+    const g = $('[data-snack="go"]', snack); g.textContent = lang() === "en" ? "Continue" : "Lanjutkan";
+    g.addEventListener("click", () => { hideSnack(); go(s.id); });
+    $('[data-snack="x"]', snack).addEventListener("click", hideSnack);
+    setTimeout(() => snack.classList.add("on"), 600); setTimeout(hideSnack, 9000);
+  }
+}
+
+/* ---------- Language follows ---------- */
+new MutationObserver(() => { label(); if (q.value) search(); if (trainer.classList.contains("on")) rTr(); }).observe(root, { attributes: true, attributeFilter: ["data-lang"] });
+
+setDay(!!store.get("dayof", false));
+setZoom(store.get("zoom", "1"));
+paintCk(); label(); paint();
+}
+</script>
+</body>
+</html>
